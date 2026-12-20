@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { FileCheck2, FlaskConical, ShieldAlert } from 'lucide-react';
 import { HplcChart, MassSpecChart } from './AnalyticalCharts';
-import { PageHero } from './PageHero';
-import { Reveal } from './Reveal';
+import { CurtainReveal, EditorialReveal } from './MotionPrimitives';
 import type { BatchLot, SupplierRecord } from '@/lib/domain/types';
 
 export function ProvenanceClient({
@@ -20,43 +20,84 @@ export function ProvenanceClient({
   const activeSupplier = suppliers.find((s) => s.id === activeLot?.supplierId);
 
   return (
-    <div className="bg-[#faf9f6] min-h-screen text-[#161d27]">
-      <PageHero
-        eyebrow="Quality & Provenance Centre"
-        title="Batch traceability & analytical packets."
-        description="Illustrative analytical dossiers showing supplier qualification, RP-HPLC UV-214 nm purity traces, ESI-MS charge-state envelopes, counter-ion TFA tracking, and SHA-256 document history. Every record shown below is transparently marked Synthetic Demo."
+    <div className="bg-paper min-h-screen text-primary">
+      {/* Deep Petrol Analytical Opening */}
+      <section
+        data-header-surface="petrol"
+        className="bg-petrol text-on-ink border-b border-petrol-line py-14 lg:py-20"
       >
-        <div className="pt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#b7c2d0] font-mono-data">
-          <span>{lots.length} Synthetic Demo Lots</span>
-          <span>{suppliers.length} Placeholder Supplier Entities</span>
-          <span>Not genuine release COAs</span>
-        </div>
-      </PageHero>
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <EditorialReveal className="lg:col-span-6 space-y-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-metal-soft">
+                Quality &amp; Provenance Centre
+              </p>
+              <h1 className="font-serif text-[clamp(2.4rem,4.5vw,4rem)] leading-[1.06] tracking-[-0.025em] text-on-ink [text-wrap:balance]">
+                Batch traceability &amp;{' '}
+                <em className="italic text-metal-soft">orthogonal</em> QC packets.
+              </h1>
+              <p className="max-w-xl text-[15px] sm:text-[16px] leading-[1.7] text-on-ink/80">
+                Illustrative analytical dossiers pairing supplier qualification, RP-HPLC
+                UV-214 nm purity traces, ESI-MS charge-state envelopes, counter-ion
+                tracking, and SHA-256 document history. Every record shown below is
+                transparently labelled Synthetic Demo.
+              </p>
+              <div className="pt-2 flex flex-wrap gap-x-5 gap-y-2 text-[12px] text-on-ink-muted font-mono tabular-nums">
+                <span>{lots.length} Synthetic Demo Lots</span>
+                <span>·</span>
+                <span>{suppliers.length} Placeholder Suppliers</span>
+                <span>·</span>
+                <span>Not genuine release COAs</span>
+              </div>
+            </EditorialReveal>
 
-      <div className="mx-auto max-w-[1360px] px-6 md:px-10 py-16 space-y-20">
+            <div className="lg:col-span-6">
+              <CurtainReveal className="relative aspect-[16/10] w-full rounded-[2px] border border-petrol-line bg-petrol-light/40">
+                <Image
+                  src="/images/atlas-analytical-bench.jpg"
+                  alt="Illustrative analytical laboratory bench representing chromatographic provenance workflows"
+                  fill
+                  sizes="(min-width: 1024px) 48vw, 95vw"
+                  referrerPolicy="no-referrer"
+                  className="object-cover"
+                />
+              </CurtainReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div
+        data-header-surface="light"
+        className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 space-y-20"
+      >
         {/* Explicit Non-Genuine Banner */}
-        <div className="bg-[#f2f0eb] border border-[#c8c1b4] p-6 flex items-start gap-4 text-sm text-[#161d27]">
-          <ShieldAlert className="h-5 w-5 text-[#8a560f] shrink-0 mt-0.5" />
+        <div className="bg-mineral border border-hairline-strong rounded-[2px] p-6 flex items-start gap-4 text-[14px] text-ink">
+          <ShieldAlert className="h-5 w-5 text-review shrink-0 mt-0.5" />
           <div className="space-y-1">
-            <p className="font-semibold text-[#08101c]">
+            <p className="font-semibold text-ink">
               Synthetic Demonstration Records — Not Genuine Certificates of Analysis
             </p>
-            <p className="text-[13px] text-[#3f4856] leading-relaxed max-w-[82ch]">
-              All supplier entities, lot identifiers, HPLC chromatograms, mass spectra, endotoxin values, and SHA-256 digests in this portal are illustrative synthetic demo records generated from theoretical molecular weights. They are provided solely to demonstrate provenance documentation structure and must not be relied upon as commercial release certificates.
+            <p className="text-[13px] text-secondary leading-relaxed max-w-[82ch]">
+              All supplier entities, lot identifiers, HPLC chromatograms, mass spectra,
+              endotoxin values, and SHA-256 digests in this portal are illustrative
+              synthetic demo records generated from theoretical molecular weights. They
+              are provided solely to demonstrate provenance documentation structure and
+              must not be relied upon as commercial release certificates.
             </p>
           </div>
         </div>
 
         {/* Interactive Lot Inspector */}
-        <Reveal>
+        <EditorialReveal>
           <section className="space-y-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#08101c] pb-5">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-ink pb-5">
               <div className="space-y-1">
-                <p className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-[#0e6f75]">
+                <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-petrol">
                   <FlaskConical className="h-3.5 w-3.5" />
                   Analytical Lot Inspector · Synthetic Demo
                 </p>
-                <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#08101c]">
+                <h2 className="font-serif text-3xl sm:text-[38px] leading-tight text-ink">
                   Inspect chromatographic &amp; mass-spec packets
                 </h2>
               </div>
@@ -66,10 +107,10 @@ export function ProvenanceClient({
                     key={lot.id}
                     type="button"
                     onClick={() => setActiveLotId(lot.id)}
-                    className={`px-3 py-1.5 text-xs font-mono-data border transition-colors ${
+                    className={`px-3 py-1.5 text-[12px] font-mono border rounded-[2px] transition-colors cursor-pointer ${
                       activeLot?.id === lot.id
-                        ? 'bg-[#08101c] text-[#f5f3ee] border-[#08101c]'
-                        : 'bg-[#faf9f6] text-[#252c36] border-[#c8c1b4] hover:border-[#08101c]'
+                        ? 'bg-ink text-on-ink border-ink'
+                        : 'bg-surface text-secondary border-hairline-strong hover:border-ink hover:text-ink'
                     }`}
                   >
                     {lot.lotNumber}
@@ -79,20 +120,20 @@ export function ProvenanceClient({
             </div>
 
             {activeLot && (
-              <div className="bg-white border border-[#ded9cf] p-6 sm:p-10 space-y-10">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-[#ded9cf]">
+              <div className="bg-surface border border-hairline-strong rounded-[2px] p-6 sm:p-10 space-y-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 border-b border-hairline">
                   <div className="lg:col-span-5 space-y-2">
-                    <p className="font-mono-data text-[11px] uppercase tracking-[0.06em] text-[#8a560f]">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-review">
                       Synthetic Demo · {activeLot.verificationStatus}
                     </p>
-                    <h3 className="font-display text-4xl font-medium text-[#08101c]">
+                    <h3 className="font-serif text-[36px] leading-tight text-ink tabular-nums">
                       {activeLot.lotNumber}
                     </h3>
-                    <p className="text-xs text-[#4f5866]">
+                    <p className="text-[12px] text-secondary">
                       Compound:{' '}
                       <Link
                         href={`/compounds/${activeLot.compoundSlug}`}
-                        className="font-mono-data text-[#08101c] border-b border-[#c8c1b4] hover:border-[#0e6f75] hover:text-[#0e6f75]"
+                        className="font-mono text-ink border-b border-hairline-strong hover:border-petrol hover:text-petrol"
                       >
                         {activeLot.compoundSlug}
                       </Link>
@@ -101,35 +142,35 @@ export function ProvenanceClient({
                     </p>
                   </div>
 
-                  <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs border-t lg:border-t-0 lg:border-l border-[#ded9cf] pt-6 lg:pt-0 lg:pl-8">
+                  <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-6 text-[12px] border-t lg:border-t-0 lg:border-l border-hairline pt-6 lg:pt-0 lg:pl-8">
                     <div>
-                      <span className="text-[#525c6b] block mb-1">RP-HPLC Purity</span>
-                      <span className="font-mono-data text-xl text-[#08101c] font-medium">
+                      <span className="text-muted block mb-1">RP-HPLC Purity</span>
+                      <span className="font-mono text-[20px] text-ink font-medium tabular-nums">
                         {activeLot.hplcPurityPercent !== null
                           ? `${activeLot.hplcPurityPercent.toFixed(2)}%`
                           : 'Pending'}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#525c6b] block mb-1">ESI-MS Observed</span>
-                      <span className="font-mono-data text-xl text-[#08101c] font-medium">
+                      <span className="text-muted block mb-1">ESI-MS Observed</span>
+                      <span className="font-mono text-[20px] text-ink font-medium tabular-nums">
                         {activeLot.esiMsObservedDa
                           ? `${activeLot.esiMsObservedDa.toFixed(2)}`
                           : '—'}
                       </span>
-                      <span className="text-[11px] text-[#525c6b] ml-1">Da</span>
+                      <span className="text-[11px] text-muted ml-1">Da</span>
                     </div>
                     <div>
-                      <span className="text-[#525c6b] block mb-1">Moisture (KF)</span>
-                      <span className="font-mono-data text-xl text-[#08101c] font-medium">
+                      <span className="text-muted block mb-1">Moisture (KF)</span>
+                      <span className="font-mono text-[20px] text-ink font-medium tabular-nums">
                         {activeLot.waterContentPercent !== null
                           ? `${activeLot.waterContentPercent}%`
                           : 'Missing'}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[#525c6b] block mb-1">Residual TFA</span>
-                      <span className="font-mono-data text-xl text-[#08101c] font-medium">
+                      <span className="text-muted block mb-1">Residual TFA</span>
+                      <span className="font-mono text-[20px] text-ink font-medium tabular-nums">
                         {activeLot.tfaContentPercent !== null
                           ? `${activeLot.tfaContentPercent}%`
                           : 'Missing'}
@@ -146,34 +187,32 @@ export function ProvenanceClient({
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-[#ded9cf]">
-                  <div className="space-y-3 text-xs">
-                    <h4 className="inline-flex items-center gap-1.5 font-semibold text-[#08101c]">
-                      <FileCheck2 className="h-3.5 w-3.5 text-[#0e6f75]" />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-hairline">
+                  <div className="space-y-3 text-[12px]">
+                    <h4 className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                      <FileCheck2 className="h-3.5 w-3.5 text-petrol" />
                       Document Integrity Checksum (Simulated)
                     </h4>
-                    <p className="font-mono-data text-[#3f4856] break-all bg-[#f2f0eb] border border-[#ded9cf] p-3.5">
+                    <p className="font-mono text-secondary break-all bg-mineral border border-hairline rounded-[2px] p-3.5">
                       SHA-256: {activeLot.sha256Digest}
                     </p>
-                    <p className="text-[#4f5866] leading-relaxed">
+                    <p className="text-secondary leading-relaxed">
                       Salt Form: {activeLot.saltForm} · Appearance: {activeLot.appearance} · Endotoxin: {activeLot.endotoxinEuPerMg}
                     </p>
                   </div>
 
-                  <div className="space-y-3 text-xs">
-                    <h4 className="font-semibold text-[#08101c]">
-                      Document Version History
-                    </h4>
-                    <div className="divide-y divide-[#ded9cf] border border-[#ded9cf] bg-[#faf9f6]">
+                  <div className="space-y-3 text-[12px]">
+                    <h4 className="font-semibold text-ink">Document Version History</h4>
+                    <div className="divide-y divide-hairline border border-hairline rounded-[2px] bg-paper">
                       {activeLot.documentHistory.map((h) => (
                         <div key={h.version} className="p-3.5 flex justify-between gap-4">
                           <div>
-                            <span className="font-mono-data font-medium text-[#08101c]">
+                            <span className="font-mono font-medium text-ink">
                               {h.version}
                             </span>{' '}
-                            <span className="text-[#3f4856]">— {h.action}</span>
+                            <span className="text-secondary">— {h.action}</span>
                           </div>
-                          <span className="font-mono-data text-[#525c6b] whitespace-nowrap">
+                          <span className="font-mono text-muted whitespace-nowrap tabular-nums">
                             {h.date}
                           </span>
                         </div>
@@ -184,16 +223,16 @@ export function ProvenanceClient({
               </div>
             )}
           </section>
-        </Reveal>
+        </EditorialReveal>
 
         {/* Supplier Directory */}
-        <Reveal>
+        <EditorialReveal>
           <section className="space-y-8">
-            <div className="border-b border-[#c8c1b4] pb-4 space-y-1">
-              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#525c6b]">
+            <div className="border-b border-hairline-strong pb-4 space-y-1">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                 Illustrative Directory · Non-Genuine Entities
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#08101c]">
+              <h2 className="font-serif text-3xl sm:text-[38px] leading-tight text-ink">
                 Synthetic Demo Supplier Registry
               </h2>
             </div>
@@ -202,32 +241,35 @@ export function ProvenanceClient({
               {suppliers.map((sup) => (
                 <div
                   key={sup.id}
-                  className="bg-white border border-[#ded9cf] p-7 space-y-5 flex flex-col justify-between"
+                  className="bg-surface border border-hairline-strong rounded-[2px] p-7 space-y-5 flex flex-col justify-between"
                 >
                   <div className="space-y-2.5">
-                    <p className="font-mono-data text-xs text-[#525c6b]">
+                    <p className="font-mono text-[11px] text-muted">
                       {sup.code} · {sup.city}, {sup.country}
                     </p>
-                    <h3 className="font-display text-2xl font-medium text-[#08101c]">
+                    <h3 className="font-serif text-[25px] leading-snug text-ink">
                       {sup.name}
                     </h3>
-                    <p className="text-xs font-medium text-[#0e6f75]">
+                    <p className="text-[12px] font-medium text-petrol">
                       Synthetic Demo · {sup.auditStatus}
                     </p>
-                    <ul className="pt-2 space-y-1.5 text-xs text-[#3f4856] border-t border-[#ded9cf]">
+                    <ul className="pt-2 space-y-1.5 text-[12px] text-secondary border-t border-hairline">
                       {sup.accreditations.map((a) => (
                         <li key={a}>— {a}</li>
                       ))}
                     </ul>
                   </div>
-                  <p className="text-xs text-[#525c6b] pt-3 border-t border-[#ded9cf]">
-                    Last Demo Audit: <span className="font-mono-data text-[#08101c]">{sup.lastAuditDate}</span>
+                  <p className="text-[12px] text-muted pt-3 border-t border-hairline">
+                    Last Demo Audit:{' '}
+                    <span className="font-mono text-ink tabular-nums">
+                      {sup.lastAuditDate}
+                    </span>
                   </p>
                 </div>
               ))}
             </div>
           </section>
-        </Reveal>
+        </EditorialReveal>
       </div>
     </div>
   );

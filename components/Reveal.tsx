@@ -1,25 +1,22 @@
 'use client';
 
-import { motion } from 'motion/react';
+import type { ReactNode } from 'react';
+import { EditorialReveal } from './MotionPrimitives';
 
-export function Reveal({
-  children,
-  delay = 0,
-  className = '',
-}: {
-  children: React.ReactNode;
-  delay?: number;
+interface RevealProps {
+  children: ReactNode;
   className?: string;
-}) {
+  delay?: number;
+  y?: number;
+}
+
+/**
+ * Thin compatibility wrapper delegating to EditorialReveal.
+ */
+export function Reveal({ children, className = '', delay = 0, y = 18 }: RevealProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-    >
+    <EditorialReveal className={className} delay={delay} y={y}>
       {children}
-    </motion.div>
+    </EditorialReveal>
   );
 }

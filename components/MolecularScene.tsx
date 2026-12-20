@@ -1,475 +1,416 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { Compound } from '@/lib/domain/types';
 
-interface MolecularSceneProps {
-  motif?: Compound['visualMotif'];
+type Motif = Compound['visualMotif'] | 'triad';
+
+export interface MolecularSceneProps {
+  motif?: Motif;
   accentHex?: string;
-  residueCount?: number;
+  theme?: 'light' | 'dark';
   className?: string;
+  ariaLabel?: string;
   interactive?: boolean;
-  label?: string;
 }
 
-function detectSoftwareGl(): boolean {
-  try {
-    const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') ?? canvas.getContext('webgl');
-    if (!gl) return true;
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-    const gpu = String(gl.getParameter(param));
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-  } catch {
-    return true;
-  }
-}
-
-function buildBackbonePoints(
-  motif: Compound['visualMotif'],
-  residueCount: number
-): THREE.Vector3[] {
-  const n = Math.max(10, Math.min(44, residueCount || 20));
-  const pts: THREE.Vector3[] = [];
+function buildCurveForMotif(motif: Motif): THREE.Curve<THREE.Vector3> {
+  const points: THREE.Vector3[] = [];
+  const count = 96;
 
   if (motif === 'cyclic_ring') {
-    const ringCount = Math.max(12, Math.min(20, n));
-    for (let i = 0; i <= ringCount; i++) {
-      const a = (i / ringCount) * Math.PI * 2;
-      const r = 2.0 + Math.sin(a * 3) * 0.28;
-      pts.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a * 2) * 0.45, Math.sin(a) * r));
+    for (let i = 0; i <= count; i++) {
+      const t = (i / count) * Math.PI * 2;
+      const r = 1.65 + Math.sin(t * 3) * 0.24;
+      const y = Math.cos(t * 2) * 0.58;
+      points.push(new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r));
     }
-    return pts;
-  }
-
-  if (motif === 'copper_chelate') {
-    const arms = 18;
-    for (let i = 0; i < arms; i++) {
-      const a = (i / arms) * Math.PI * 2.15;
-      const r = 1.65 + Math.sin(a * 3) * 0.45;
-      pts.push(new THREE.Vector3(Math.cos(a) * r, Math.cos(a * 2) * 0.72, Math.sin(a) * r));
-    }
-    return pts;
-  }
-
-  if (motif === 'beta_loop') {
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1);
-      const u = (t - 0.5) * 2;
-      pts.push(
-        new THREE.Vector3(
-          Math.sin(u * Math.PI * 1.45) * 2.4,
-          Math.cos(u * Math.PI * 2.1) * 1.25 - 0.1,
-          Math.sin(u * Math.PI * 2.8) * 1.1
-        )
-      );
-    }
-    return pts;
+    return new THREE.CatmullRomCurve3(points, true);
   }
 
   if (motif === 'linear_chain') {
-    for (let i = 0; i < n; i++) {
-      const t = i / (n - 1);
-      pts.push(
-        new THREE.Vector3(
-          (t - 0.5) * 6.0,
-          Math.sin(t * Math.PI * 3.1) * 1.05 + Math.cos(t * 7) * 0.18,
-          Math.cos(t * Math.PI * 2.4) * 1.0
-        )
-      );
+    for (let i = 0; i <= count; i++) {
+      const u = i / count;
+      const x = (u - 0.5) * 4.4;
+      const y = Math.sin(u * Math.PI * 3.1) * 0.65 + Math.cos(u * Math.PI * 1.4) * 0.28;
+      const z = Math.cos(u * Math.PI * 2.6) * 0.55;
+      points.push(new THREE.Vector3(x, y, z));
     }
-    return pts;
+    return new THREE.CatmullRomCurve3(points, false);
   }
 
-  // 'helix' or 'lipidated_helix'
-  const turns = motif === 'lipidated_helix' ? 4.2 : 3.4;
-  for (let i = 0; i < n; i++) {
-    const t = i / (n - 1);
-    const angle = t * Math.PI * 2 * turns;
-    const r = 1.35 + Math.sin(t * Math.PI) * 0.35;
-    pts.push(
-      new THREE.Vector3(
-        (t - 0.5) * 5.8,
-        Math.sin(angle) * r,
-        Math.cos(angle) * r
-      )
-    );
+  if (motif === 'copper_chelate') {
+    for (let i = 0; i <= count; i++) {
+      const t = (i / count) * Math.PI * 2.15;
+      const r = 1.4 + Math.cos(t * 2.5) * 0.35;
+      const x = Math.cos(t) * r;
+      const y = Math.sin(t * 1.5) * 1.05;
+      const z = Math.sin(t) * r;
+      points.push(new THREE.Vector3(x, y, z));
+    }
+    return new THREE.CatmullRomCurve3(points, false);
   }
-  return pts;
+
+  if (motif === 'lipidated_helix') {
+    for (let i = 0; i <= count; i++) {
+      const u = i / count;
+      const angle = u * Math.PI * 6.2;
+      const radius = u < 0.7 ? 0.92 : 0.92 * (1 - (u - 0.7) * 1.8) + 0.22;
+      const x = Math.cos(angle) * radius;
+      const y = (u - 0.5) * 4.0;
+      const z = Math.sin(angle) * radius + (u > 0.72 ? (u - 0.72) * 2.4 : 0);
+      points.push(new THREE.Vector3(x, y, z));
+    }
+    return new THREE.CatmullRomCurve3(points, false);
+  }
+
+  // Default: sculptural single-stranded quartz helix (triad / helix)
+  for (let i = 0; i <= count; i++) {
+    const u = i / count;
+    const angle = u * Math.PI * 5.2;
+    const envelope = 0.78 + Math.sin(u * Math.PI) * 0.42;
+    const x = Math.cos(angle) * envelope;
+    const y = (u - 0.5) * 4.05;
+    const z = Math.sin(angle) * envelope;
+    points.push(new THREE.Vector3(x, y, z));
+  }
+  return new THREE.CatmullRomCurve3(points, false);
 }
 
 export function MolecularScene({
   motif = 'helix',
-  accentHex = '#4ec3c7',
-  residueCount = 24,
+  accentHex = '#193C40',
+  theme = 'light',
   className = '',
+  ariaLabel = 'Conceptual translucent quartz-glass and brushed-brass molecular sculpture',
   interactive = true,
-  label = 'Interactive 3D peptide molecular conformation',
 }: MolecularSceneProps) {
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const [fallbackMode, setFallbackMode] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [fallbackActive, setFallbackActive] = useState(false);
 
   useEffect(() => {
-    const container = mountRef.current;
+    const container = containerRef.current;
     if (!container) return;
 
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    let renderer: THREE.WebGLRenderer;
-    try {
-      const testCanvas = document.createElement('canvas');
-      const testCtx =
-        testCanvas.getContext('webgl2') ?? testCanvas.getContext('webgl');
-      if (!testCtx) {
-        queueMicrotask(() => setFallbackMode(true));
-        return;
-      }
-      testCtx.getExtension('WEBGL_lose_context')?.loseContext();
+    let renderer: THREE.WebGLRenderer | null = null;
+    let pmrem: THREE.PMREMGenerator | null = null;
+    let envTarget: THREE.WebGLRenderTarget | null = null;
+    let rafId: number | null = null;
+    let paceTimer: ReturnType<typeof setTimeout> | null = null;
+    let disposed = false;
 
-      const isSoftwareGl = detectSoftwareGl();
+    const triggerFallback = () => {
+      queueMicrotask(() => {
+        if (!disposed) setFallbackActive(true);
+      });
+    };
+
+    try {
       renderer = new THREE.WebGLRenderer({
-        antialias: !isSoftwareGl,
+        antialias: true,
         alpha: true,
         powerPreference: 'high-performance',
       });
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-      renderer.setPixelRatio(
-        isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
-      );
-
-      const width = container.clientWidth || 640;
-      const height = container.clientHeight || 480;
-      renderer.setSize(width, height);
-      container.innerHTML = '';
-      container.appendChild(renderer.domElement);
-
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x08101c, 0.048);
-
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      scene.environment = envTex;
-      pmrem.dispose();
-
-      const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 80);
-      camera.position.set(0, 0.35, 10.6);
-
-      // Studio lighting rig: warm key + cool hemisphere fill + cyan rim
-      const hemi = new THREE.HemisphereLight(0xaadfff, 0x0b1220, 0.9);
-      scene.add(hemi);
-
-      const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.2);
-      keyLight.position.set(6, 7, 8);
-      scene.add(keyLight);
-
-      const rimColor = new THREE.Color(accentHex);
-      const rimLight = new THREE.DirectionalLight(rimColor, 1.9);
-      rimLight.position.set(-7, -2, -5);
-      scene.add(rimLight);
-
-      const group = new THREE.Group();
-      scene.add(group);
-
-      const points = buildBackbonePoints(motif, residueCount);
-      const closed = motif === 'cyclic_ring';
-      const curve = new THREE.CatmullRomCurve3(points, closed, 'catmullrom', 0.5);
-
-      // Primary backbone ribbon tube — satin quartz-platinum
-      const tubeGeo = new THREE.TubeGeometry(curve, 110, 0.095, 16, closed);
-      const tubeMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe9e6df,
-        metalness: 0.62,
-        roughness: 0.24,
-        clearcoat: 0.9,
-        clearcoatRoughness: 0.14,
-      });
-      group.add(new THREE.Mesh(tubeGeo, tubeMat));
-
-      // Secondary accent helical strand
-      const offsetPts = points.map(
-        (p, idx) =>
-          new THREE.Vector3(
-            p.x,
-            p.y + Math.sin(idx * 0.8) * 0.22,
-            p.z + Math.cos(idx * 0.8) * 0.22
-          )
-      );
-      const wireCurve = new THREE.CatmullRomCurve3(offsetPts, closed);
-      const wireGeo = new THREE.TubeGeometry(wireCurve, 90, 0.025, 8, closed);
-      const wireMat = new THREE.MeshStandardMaterial({
-        color: rimColor,
-        emissive: rimColor,
-        emissiveIntensity: 0.26,
-        metalness: 0.35,
-        roughness: 0.3,
-      });
-      group.add(new THREE.Mesh(wireGeo, wireMat));
-
-      // Alpha-carbon & side-chain node spheres (InstancedMesh for crisp performance)
-      const atomCount = points.length;
-      const nodeGeo = new THREE.SphereGeometry(0.18, 20, 20);
-      const nodeMat = new THREE.MeshPhysicalMaterial({
-        color: 0xe6f6fa,
-        metalness: 0.15,
-        roughness: 0.18,
-        clearcoat: 1.0,
-        transmission: isSoftwareGl ? 0 : 0.35,
-        transparent: isSoftwareGl,
-        opacity: isSoftwareGl ? 0.85 : 1,
-      });
-      const nodeInstances = new THREE.InstancedMesh(nodeGeo, nodeMat, atomCount);
-
-      const dummy = new THREE.Object3D();
-      const sideColor = new THREE.Color();
-      const sideGeos: THREE.BufferGeometry[] = [];
-
-      for (let i = 0; i < atomCount; i++) {
-        const pt = points[i];
-        const scale = 0.85 + (i % 3) * 0.18;
-        dummy.position.copy(pt);
-        dummy.scale.setScalar(scale);
-        dummy.updateMatrix();
-        nodeInstances.setMatrixAt(i, dummy.matrix);
-
-        if (i % 4 === 0) {
-          sideColor.set(accentHex);
-        } else if (i % 3 === 0) {
-          sideColor.set('#cbd5e1');
-        } else {
-          sideColor.set('#e2f1f8');
-        }
-        nodeInstances.setColorAt(i, sideColor);
-
-        // Side-chain stubs for structural richness
-        if (i % 2 === 0) {
-          const dir = new THREE.Vector3(
-            Math.sin(i * 1.9),
-            Math.cos(i * 1.3),
-            Math.sin(i * 2.4)
-          ).normalize();
-          const tip = pt.clone().addScaledVector(dir, 0.52);
-          const stubCurve = new THREE.LineCurve3(pt, tip);
-          const stubGeo = new THREE.TubeGeometry(stubCurve, 1, 0.032, 6, false);
-          sideGeos.push(stubGeo);
-          const stubMesh = new THREE.Mesh(stubGeo, tubeMat);
-          group.add(stubMesh);
-
-          const capGeo = new THREE.SphereGeometry(0.11, 12, 12);
-          sideGeos.push(capGeo);
-          const capMesh = new THREE.Mesh(
-            capGeo,
-            i % 4 === 0 ? wireMat : tubeMat
-          );
-          capMesh.position.copy(tip);
-          group.add(capMesh);
-        }
-      }
-      nodeInstances.instanceMatrix.needsUpdate = true;
-      if (nodeInstances.instanceColor) nodeInstances.instanceColor.needsUpdate = true;
-      nodeInstances.computeBoundingSphere();
-      group.add(nodeInstances);
-
-      // Central Cu2+ ion for GHK-Cu or lipid tail for Retatrutide/Cagrilintide
-      if (motif === 'copper_chelate') {
-        const ionGeo = new THREE.IcosahedronGeometry(0.46, 2);
-        const ionMat = new THREE.MeshPhysicalMaterial({
-          color: 0x0ea5b7,
-          metalness: 0.9,
-          roughness: 0.14,
-          emissive: 0x0891b2,
-          emissiveIntensity: 0.25,
-        });
-        group.add(new THREE.Mesh(ionGeo, ionMat));
-        sideGeos.push(ionGeo);
-      }
-
-      if (motif === 'lipidated_helix') {
-        const tailPts: THREE.Vector3[] = [];
-        const anchor = points[Math.floor(points.length * 0.45)];
-        for (let i = 0; i < 14; i++) {
-          tailPts.push(
-            new THREE.Vector3(
-              anchor.x + i * 0.14,
-              anchor.y - 0.5 - i * 0.2,
-              anchor.z + Math.sin(i * 0.8) * 0.22
-            )
-          );
-        }
-        const tailCurve = new THREE.CatmullRomCurve3(tailPts);
-        const tailGeo = new THREE.TubeGeometry(tailCurve, 40, 0.055, 10, false);
-        sideGeos.push(tailGeo);
-        group.add(new THREE.Mesh(tailGeo, wireMat));
-      }
-
-      // Subtle atmospheric molecular field particles
-      const pCount = 120;
-      const pPos = new Float32Array(pCount * 3);
-      for (let i = 0; i < pCount; i++) {
-        const r = 4.2 + ((i * 73) % 100) / 14;
-        const theta = i * 2.39996;
-        const phi = Math.acos(1 - (2 * (i + 0.5)) / pCount);
-        pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-        pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.65;
-        pPos[i * 3 + 2] = r * Math.cos(phi);
-      }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: rimColor,
-        size: 0.045,
-        transparent: true,
-        opacity: 0.45,
-      });
-      const particles = new THREE.Points(pGeo, pMat);
-      scene.add(particles);
-
-      group.rotation.set(0.24, -0.35, -0.08);
-
-      let frameId = 0;
-      let disposed = false;
-      let targetRotX = 0.24;
-      let targetRotY = -0.35;
-      let isDragging = false;
-      let lastX = 0;
-      let lastY = 0;
-      let prevTime = performance.now();
-
-      const onPointerDown = (e: PointerEvent) => {
-        if (!interactive) return;
-        isDragging = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
-      };
-      const onPointerMove = (e: PointerEvent) => {
-        if (!interactive || !isDragging) return;
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        targetRotY += dx * 0.008;
-        targetRotX = Math.max(-1.0, Math.min(1.0, targetRotX + dy * 0.006));
-        lastX = e.clientX;
-        lastY = e.clientY;
-      };
-      const onPointerUp = () => {
-        isDragging = false;
-      };
-
-      renderer.domElement.addEventListener('pointerdown', onPointerDown);
-      window.addEventListener('pointermove', onPointerMove);
-      window.addEventListener('pointerup', onPointerUp);
-
-      const handleResize = () => {
-        if (disposed || !container) return;
-        const w = container.clientWidth || 640;
-        const h = container.clientHeight || 480;
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        renderer.setSize(w, h);
-        if (prefersReduced || isSoftwareGl) {
-          renderer.render(scene, camera);
-        }
-      };
-      window.addEventListener('resize', handleResize);
-
-      const afterDraw = (cb: () => void) => {
-        const gl = renderer.getContext() as WebGL2RenderingContext;
-        if (!gl.fenceSync) {
-          frameId = window.setTimeout(cb, 120);
-          return;
-        }
-        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-        gl.flush();
-        const poll = () => {
-          if (disposed) {
-            if (sync) gl.deleteSync(sync);
-            return;
-          }
-          const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-          if (status === gl.UNSIGNALED) {
-            frameId = window.setTimeout(poll, 8);
-          } else {
-            if (sync) gl.deleteSync(sync);
-            frameId = window.setTimeout(cb, 90);
-          }
-        };
-        frameId = window.setTimeout(poll, 8);
-      };
-
-      const renderFrame = (now: number) => {
-        if (disposed) return;
-        const dt = Math.min(0.1, (now - prevTime) / 1000);
-        prevTime = now;
-
-        if (!prefersReduced && !isDragging) {
-          targetRotY += dt * 0.18;
-        }
-        group.rotation.y = THREE.MathUtils.damp(group.rotation.y, targetRotY, 4.5, dt);
-        group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetRotX, 4.5, dt);
-        particles.rotation.y -= dt * 0.035;
-
-        renderer.render(scene, camera);
-
-        if (prefersReduced) return;
-        if (isSoftwareGl) {
-          afterDraw(() => renderFrame(performance.now()));
-        } else {
-          frameId = requestAnimationFrame(renderFrame);
-        }
-      };
-
-      if (!isSoftwareGl) {
-        renderer.compile(scene, camera);
-      }
-      renderFrame(performance.now());
-
-      return () => {
-        disposed = true;
-        cancelAnimationFrame(frameId);
-        clearTimeout(frameId);
-        renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-        window.removeEventListener('pointermove', onPointerMove);
-        window.removeEventListener('pointerup', onPointerUp);
-        window.removeEventListener('resize', handleResize);
-        tubeGeo.dispose();
-        wireGeo.dispose();
-        nodeGeo.dispose();
-        pGeo.dispose();
-        sideGeos.forEach((g) => g.dispose());
-        tubeMat.dispose();
-        wireMat.dispose();
-        nodeMat.dispose();
-        pMat.dispose();
-        envTex.dispose();
-        renderer.dispose();
-      };
     } catch {
-      queueMicrotask(() => setFallbackMode(true));
+      triggerFallback();
+      return;
     }
-  }, [motif, accentHex, residueCount, interactive]);
 
-  if (fallbackMode) {
+    const gl = renderer.getContext();
+    if (!gl) {
+      renderer.dispose();
+      triggerFallback();
+      return;
+    }
+
+    // Detect software WebGL rasterizers so we pace frames politely
+    let isSoftwareGl = false;
+    try {
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if (dbg) {
+        const rendererStr = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+        isSoftwareGl = /swiftshader|llvmpipe|software|mesa/i.test(rendererStr);
+      }
+    } catch {
+      isSoftwareGl = false;
+    }
+
+    const width = Math.max(container.clientWidth, 160);
+    const height = Math.max(container.clientHeight, 160);
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isSoftwareGl ? 1.25 : 2));
+    renderer.setSize(width, height, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = theme === 'light' ? 1.08 : 1.15;
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      if (!disposed) setFallbackActive(true);
+    };
+    renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+
+    const scene = new THREE.Scene();
+
+    pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    const roomEnv = new RoomEnvironment();
+    envTarget = pmrem.fromScene(roomEnv, 0.04);
+    scene.environment = envTarget.texture;
+    roomEnv.dispose();
+
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 40);
+    camera.position.set(0, 0.35, 7.6);
+    camera.lookAt(0, 0, 0);
+
+    // Balanced studio lighting — no harsh neon rims
+    const keyLight = new THREE.DirectionalLight('#FFFBF4', theme === 'light' ? 2.1 : 1.8);
+    keyLight.position.set(5, 7, 6);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight('#C7D5D2', theme === 'light' ? 1.2 : 0.85);
+    fillLight.position.set(-5, 1.5, 4);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight('#DECBB1', theme === 'light' ? 0.9 : 1.35);
+    rimLight.position.set(-2, -4, -5);
+    scene.add(rimLight);
+
+    const hemiLight = new THREE.HemisphereLight(
+      theme === 'light' ? '#FAF9F5' : '#D5D2CA',
+      theme === 'light' ? '#D6D1C6' : '#111C25',
+      theme === 'light' ? 0.85 : 0.45
+    );
+    scene.add(hemiLight);
+
+    const sculptureGroup = new THREE.Group();
+    sculptureGroup.rotation.z = motif === 'cyclic_ring' ? 0.38 : 0.16;
+    sculptureGroup.rotation.x = motif === 'cyclic_ring' ? 0.25 : 0.08;
+    scene.add(sculptureGroup);
+
+    const curve = buildCurveForMotif(motif);
+    const tubeGeo = new THREE.TubeGeometry(curve, 128, 0.21, 28, motif === 'cyclic_ring');
+
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: theme === 'light' ? new THREE.Color('#E3EAE8') : new THREE.Color('#C8D4D2'),
+      transmission: isSoftwareGl ? 0.42 : 0.72,
+      opacity: 1,
+      transparent: true,
+      thickness: 0.9,
+      roughness: 0.14,
+      metalness: 0.04,
+      ior: 1.48,
+      reflectivity: 0.85,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.12,
+      envMapIntensity: theme === 'light' ? 1.25 : 1.15,
+    });
+
+    const tubeMesh = new THREE.Mesh(tubeGeo, glassMat);
+    sculptureGroup.add(tubeMesh);
+
+    // Subtle inner mineral filament running along the backbone
+    const coreGeo = new THREE.TubeGeometry(curve, 96, 0.048, 12, motif === 'cyclic_ring');
+    const accentColor = new THREE.Color(accentHex || '#193C40');
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: accentColor,
+      roughness: 0.32,
+      metalness: 0.28,
+      transparent: true,
+      opacity: theme === 'light' ? 0.72 : 0.82,
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    sculptureGroup.add(coreMesh);
+
+    // Brushed warm-metal residue collar rings
+    const brassMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#B69A76'),
+      metalness: 0.88,
+      roughness: 0.26,
+      envMapIntensity: 1.15,
+    });
+    const collarCount = motif === 'cyclic_ring' ? 9 : motif === 'linear_chain' ? 7 : 12;
+    const collarGeo = new THREE.TorusGeometry(0.245, 0.032, 16, 36);
+    const beadGeo = new THREE.SphereGeometry(0.088, 20, 20);
+    const beadMat = new THREE.MeshPhysicalMaterial({
+      color: theme === 'light' ? accentColor : new THREE.Color('#E3D7C4'),
+      roughness: 0.22,
+      metalness: 0.35,
+      clearcoat: 0.65,
+    });
+
+    const up = new THREE.Vector3(0, 0, 1);
+    for (let i = 0; i < collarCount; i++) {
+      const u = motif === 'cyclic_ring' ? i / collarCount : (i + 0.6) / (collarCount + 0.2);
+      const pos = curve.getPointAt(u);
+      const tangent = curve.getTangentAt(u).normalize();
+      const ring = new THREE.Mesh(collarGeo, brassMat);
+      ring.position.copy(pos);
+      ring.quaternion.setFromUnitVectors(up, tangent);
+      sculptureGroup.add(ring);
+
+      // Architectural side-chain accent bead on alternating collars
+      if (i % 2 === 0) {
+        const normal = new THREE.Vector3(-tangent.z, 0.2, tangent.x).normalize();
+        const stemLen = 0.42 + (i % 3) * 0.08;
+        const stemGeo = new THREE.CylinderGeometry(0.016, 0.016, stemLen, 10);
+        const stem = new THREE.Mesh(stemGeo, brassMat);
+        const mid = pos.clone().addScaledVector(normal, stemLen * 0.5 + 0.14);
+        stem.position.copy(mid);
+        stem.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), normal);
+        sculptureGroup.add(stem);
+
+        const bead = new THREE.Mesh(beadGeo, beadMat);
+        bead.position.copy(pos.clone().addScaledVector(normal, stemLen + 0.16));
+        sculptureGroup.add(bead);
+      }
+    }
+
+    // Soft mineral shadow disc below sculpture on light paper backdrop
+    let shadowMesh: THREE.Mesh | null = null;
+    if (theme === 'light') {
+      const shadowCanvas = document.createElement('canvas');
+      shadowCanvas.width = 256;
+      shadowCanvas.height = 256;
+      const ctx = shadowCanvas.getContext('2d');
+      if (ctx) {
+        const grad = ctx.createRadialGradient(128, 128, 8, 128, 128, 118);
+        grad.addColorStop(0, 'rgba(17, 28, 37, 0.13)');
+        grad.addColorStop(0.55, 'rgba(17, 28, 37, 0.05)');
+        grad.addColorStop(1, 'rgba(17, 28, 37, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 256);
+      }
+      const shadowTex = new THREE.CanvasTexture(shadowCanvas);
+      const shadowGeo = new THREE.PlaneGeometry(4.4, 2.4);
+      const shadowMat = new THREE.MeshBasicMaterial({
+        map: shadowTex,
+        transparent: true,
+        depthWrite: false,
+      });
+      shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+      shadowMesh.rotation.x = -Math.PI / 2;
+      shadowMesh.position.y = -2.42;
+      scene.add(shadowMesh);
+    }
+
+    // Pointer tilt interaction
+    let targetRotX = sculptureGroup.rotation.x;
+    let targetRotY = 0.28;
+    const onPointerMove = (e: PointerEvent) => {
+      if (!interactive || prefersReduced) return;
+      const rect = container.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
+      const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
+      targetRotY = nx * 0.42;
+      targetRotX = (motif === 'cyclic_ring' ? 0.25 : 0.08) + ny * 0.22;
+    };
+    if (interactive) {
+      container.addEventListener('pointermove', onPointerMove, { passive: true });
+    }
+
+    const resizeObserver = new ResizeObserver(() => {
+      if (disposed || !renderer) return;
+      const w = Math.max(container.clientWidth, 160);
+      const h = Math.max(container.clientHeight, 160);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+      if (prefersReduced) {
+        renderer.render(scene, camera);
+      }
+    });
+    resizeObserver.observe(container);
+
+    // Pause rendering when scrolled out of viewport
+    let isVisible = true;
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(container);
+
+    const startTime = performance.now();
+    const renderFrame = () => {
+      if (disposed || !renderer) return;
+      if (isVisible) {
+        const elapsed = (performance.now() - startTime) * 0.001;
+        if (!prefersReduced) {
+          sculptureGroup.rotation.y += (targetRotY + elapsed * 0.19 - sculptureGroup.rotation.y) * 0.05;
+          sculptureGroup.rotation.x += (targetRotX - sculptureGroup.rotation.x) * 0.05;
+          sculptureGroup.position.y = Math.sin(elapsed * 0.65) * 0.09;
+        }
+        renderer.render(scene, camera);
+      }
+
+      if (prefersReduced) return;
+
+      if (isSoftwareGl) {
+        paceTimer = setTimeout(() => {
+          if (!disposed) rafId = requestAnimationFrame(renderFrame);
+        }, 50);
+      } else {
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    renderFrame();
+
+    return () => {
+      disposed = true;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (paceTimer !== null) clearTimeout(paceTimer);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      if (interactive) {
+        container.removeEventListener('pointermove', onPointerMove);
+      }
+      renderer?.domElement.removeEventListener('webglcontextlost', onContextLost);
+
+      tubeGeo.dispose();
+      coreGeo.dispose();
+      collarGeo.dispose();
+      beadGeo.dispose();
+      glassMat.dispose();
+      coreMat.dispose();
+      brassMat.dispose();
+      beadMat.dispose();
+      if (shadowMesh) {
+        shadowMesh.geometry.dispose();
+        const mat = shadowMesh.material as THREE.MeshBasicMaterial;
+        mat.map?.dispose();
+        mat.dispose();
+      }
+      envTarget?.dispose();
+      pmrem?.dispose();
+      renderer?.dispose();
+    };
+  }, [motif, accentHex, theme, interactive]);
+
+  if (fallbackActive) {
     return (
       <div
-        className={`relative flex items-center justify-center bg-[#08101c] overflow-hidden ${className}`}
+        className={`relative w-full h-full overflow-hidden ${className}`}
         role="img"
-        aria-label={label}
-        data-testid="molecular-scene-fallback"
+        aria-label={ariaLabel}
       >
-        <Image
-          src="/images/peptide-helix-macro.jpg"
-          alt={label}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          referrerPolicy="no-referrer"
-          className="object-cover opacity-85"
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/atlas-hero-quartz-helix.jpg"
+          alt={ariaLabel}
+          className="w-full h-full object-cover"
         />
       </div>
     );
@@ -477,11 +418,10 @@ export function MolecularScene({
 
   return (
     <div
-      ref={mountRef}
+      ref={containerRef}
       role="img"
-      aria-label={label}
-      data-testid="molecular-scene-canvas"
-      className={`relative h-full w-full cursor-grab active:cursor-grabbing ${className}`}
+      aria-label={ariaLabel}
+      className={`relative w-full h-full select-none ${className}`}
     />
   );
 }

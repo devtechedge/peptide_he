@@ -1,52 +1,83 @@
 @import "tailwindcss";
 
+:root {
+  --font-fraunces: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-manrope: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-ibm-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 @theme inline {
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
+  /* Typography */
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-ibm-mono);
 
-  /* Brand Palette: Warm Mineral White, Soft Ivory, Midnight Ink, Petrol Teal */
-  --color-ink: #08101c;
-  --color-midnight: #0e1a2b;
-  --color-midnight-border: #1e3047;
-  --color-mineral: #faf9f6;
-  --color-ivory: #f2f0eb;
-  --color-stone-border: #ded9cf;
-  --color-stone-strong: #c8c1b4;
-  --color-graphite: #252c36;
-  --color-slate-body: #47505c;
-  --color-teal: #0e6f75;
-  --color-teal-dark: #095257;
-  --color-cyan-mist: #4ec3c7;
+  /* Molecular Atlas Surface & Mineral Palette */
+  --color-paper: #f6f5f0;
+  --color-mineral: #eceae3;
+  --color-surface: #faf9f5;
 
-  /* Semantic Compliance Tokens */
-  --color-status-verified: #155e42;
-  --color-status-pending: #8a560f;
-  --color-status-review: #1e4b73;
-  --color-status-blocked: #8c2633;
+  --color-ink: #111c25;
+  --color-ink-elevated: #172633;
+  --color-ink-line: #253644;
+
+  --color-petrol: #193c40;
+  --color-petrol-light: #25575d;
+  --color-petrol-line: #2c555a;
+
+  --color-sage: #a9b9a8;
+  --color-sage-soft: #dde5dc;
+  --color-sage-deep: #3e5a46;
+
+  --color-metal: #b69a76;
+  --color-metal-soft: #d5c1a5;
+  --color-metal-deep: #7b603d;
+
+  /* Text Tokens */
+  --color-primary: #111c25;
+  --color-secondary: #4a555e;
+  --color-muted: #657078;
+  --color-on-ink: #f6f5f0;
+  --color-on-ink-muted: #b4c0c7;
+
+  /* Border / Hairline Tokens */
+  --color-hairline: #dcd8ce;
+  --color-hairline-strong: #c6c0b3;
+
+  /* Semantic Compliance Status Tokens (WCAG AA on paper/surface) */
+  --color-verified: #1c5a41;
+  --color-verified-bg: #e7f0eb;
+  --color-pending: #244f72;
+  --color-pending-bg: #e6eef4;
+  --color-review: #7b4e10;
+  --color-review-bg: #f5ede0;
+  --color-blocked: #842531;
+  --color-blocked-bg: #f6e8ea;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #08101c;
-  color: #161d27;
+  background-color: #111c25;
+  color: #111c25;
 }
 
 body {
-  font-family: var(--font-jakarta), system-ui, sans-serif;
+  font-family: var(--font-manrope);
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  background-color: #faf9f6;
+  background-color: #f6f5f0;
+  color: #111c25;
 }
 
 .font-display {
-  font-family: var(--font-cormorant), Georgia, serif;
-  letter-spacing: -0.015em;
+  font-family: var(--font-fraunces);
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
 }
 
 .font-mono-data {
-  font-family: var(--font-ibm-mono), ui-monospace, monospace;
+  font-family: var(--font-ibm-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -54,10 +85,15 @@ body {
   text-wrap: balance;
 }
 
-/* Smooth focus visibility for WCAG 2.2 AA */
+/* Smooth surface-aware focus visibility for WCAG 2.2 AA */
 :focus-visible {
-  outline: 2px solid #0e6f75;
+  outline: 2px solid #193c40;
   outline-offset: 2px;
+}
+
+[data-header-surface="dark"] :focus-visible,
+[data-header-surface="petrol"] :focus-visible {
+  outline-color: #d5c1a5;
 }
 
 @media (prefers-reduced-motion: reduce) {

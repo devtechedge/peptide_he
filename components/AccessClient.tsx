@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, Info } from 'lucide-react';
-import { PageHero } from './PageHero';
+import { EditorialReveal, HairlineRule } from './MotionPrimitives';
 import type { InstitutionAccount, JurisdictionCode, SessionInfo } from '@/lib/domain/types';
 
 export function AccessClient({
@@ -21,7 +21,9 @@ export function AccessClient({
   const [registrationId, setRegistrationId] = useState('');
   const [licenceReference, setLicenceReference] = useState('');
   const [contactEmail, setContactEmail] = useState('');
-  const [docsInput, setDocsInput] = useState('Institutional Registration Extract, Laboratory Licence');
+  const [docsInput, setDocsInput] = useState(
+    'Institutional Registration Extract, Laboratory Licence'
+  );
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -108,47 +110,77 @@ export function AccessClient({
   };
 
   return (
-    <div className="bg-[#faf9f6] min-h-screen text-[#161d27]">
-      <PageHero
-        eyebrow="Institutional Onboarding & Access"
-        title="Verification precedes procurement."
-        description="Kallisto Molecular exclusively serves accredited academic institutions, licensed biotech R&D organisations, and analytical testing laboratories. Consumer and residential accounts are not permitted."
-      />
+    <div className="bg-paper min-h-screen text-primary">
+      {/* Calm Light Workspace Opening */}
+      <section
+        data-header-surface="light"
+        className="bg-paper border-b border-hairline pt-12 pb-12 lg:pt-16 lg:pb-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <EditorialReveal className="max-w-3xl space-y-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-petrol">
+              Institutional Onboarding &amp; Access
+            </p>
+            <h1 className="font-serif text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.06] tracking-[-0.025em] text-ink [text-wrap:balance]">
+              Verification precedes{' '}
+              <em className="italic text-petrol">procurement.</em>
+            </h1>
+            <p className="text-[15px] sm:text-[16px] leading-[1.68] text-secondary">
+              Kallisto Molecular exclusively serves accredited academic institutions,
+              licensed biotech R&amp;D organisations, and analytical testing laboratories.
+              Consumer and residential accounts are not permitted.
+            </p>
+          </EditorialReveal>
+          <HairlineRule className="mt-10" />
+        </div>
+      </section>
 
-      <div className="mx-auto max-w-[1360px] px-6 md:px-10 py-14 space-y-10">
-        <div className="bg-[#f2f0eb] border border-[#c8c1b4] p-4 flex items-start gap-3 text-xs text-[#252c36]">
-          <Info className="h-4 w-4 text-[#0e6f75] shrink-0 mt-0.5" />
+      <div
+        data-header-surface="light"
+        className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-14 space-y-10"
+      >
+        <div className="bg-mineral border border-hairline-strong rounded-[2px] p-4 flex items-start gap-3 text-[12px] text-secondary">
+          <Info className="h-4 w-4 text-petrol shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong>Demo Persistence Mode:</strong> Applications submitted here are stored locally in the demonstration JSON datastore (<code className="font-mono-data">/data/kallisto-store.json</code>, with in-memory fallback on read-only runtimes). It is not durable multi-instance production storage; do not submit confidential personal or corporate credentials.
+            <strong className="text-ink">Demo Persistence Mode:</strong> Applications
+            submitted here are stored locally in the demonstration JSON datastore (
+            <code className="font-mono text-ink">/data/kallisto-store.json</code>, with
+            in-memory fallback on read-only runtimes). It is not durable multi-instance
+            production storage; do not submit confidential personal or corporate
+            credentials.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-14">
           {/* Application Form */}
           <section className="lg:col-span-7 space-y-6">
-            <div className="space-y-1.5 border-b border-[#08101c] pb-4">
-              <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#08101c]">
+            <div className="space-y-1.5 border-b border-ink pb-4">
+              <h2 className="font-serif text-[32px] leading-tight text-ink">
                 Institutional Verification Application
               </h2>
-              <p className="text-xs text-[#4f5866]">
-                All submitted organisations enter pending review and require compliance sign-off before any procurement action.
+              <p className="text-[12px] text-secondary">
+                All submitted organisations enter pending review and require compliance
+                sign-off before any procurement action.
               </p>
             </div>
 
             {message && (
-              <div className="border border-[#155e42]/40 bg-[#eef6f2] p-4 text-xs text-[#155e42]">
+              <div className="border border-verified/30 bg-verified-bg rounded-[2px] p-4 text-[12px] text-verified">
                 {message}
               </div>
             )}
             {error && (
-              <div className="border border-[#8c2633]/40 bg-[#f9eff0] p-4 text-xs text-[#751d28]">
+              <div className="border border-blocked/30 bg-blocked-bg rounded-[2px] p-4 text-[12px] text-blocked">
                 {error}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-5 bg-white border border-[#ded9cf] p-6 sm:p-8">
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-5 bg-surface border border-hairline-strong rounded-[2px] p-6 sm:p-8"
+            >
               <div className="space-y-1.5">
-                <label htmlFor="inst-name" className="block text-xs font-medium text-[#08101c]">
+                <label htmlFor="inst-name" className="block text-[12px] font-medium text-ink">
                   Organisation Legal Name
                 </label>
                 <input
@@ -157,20 +189,20 @@ export function AccessClient({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Zurich Molecular Systems Institute"
-                  className="w-full h-11 px-3.5 bg-[#faf9f6] border border-[#c8c1b4] text-sm text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
+                  className="w-full h-11 px-3.5 bg-paper border border-hairline-strong rounded-[2px] text-[13px] text-ink focus:outline-none focus:border-petrol"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="inst-type" className="block text-xs font-medium text-[#08101c]">
+                  <label htmlFor="inst-type" className="block text-[12px] font-medium text-ink">
                     Institution Category
                   </label>
                   <select
                     id="inst-type"
                     value={type}
                     onChange={(e) => setType(e.target.value as InstitutionAccount['type'])}
-                    className="w-full h-11 px-3 bg-[#faf9f6] border border-[#c8c1b4] text-sm text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
+                    className="w-full h-11 px-3 bg-paper border border-hairline-strong rounded-[2px] text-[13px] text-ink focus:outline-none focus:border-petrol"
                   >
                     <option value="Academic University">Academic University</option>
                     <option value="Licensed Biotech R&D">Licensed Biotech R&amp;D</option>
@@ -180,14 +212,14 @@ export function AccessClient({
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="inst-jur" className="block text-xs font-medium text-[#08101c]">
+                  <label htmlFor="inst-jur" className="block text-[12px] font-medium text-ink">
                     Primary Jurisdiction
                   </label>
                   <select
                     id="inst-jur"
                     value={jurisdiction}
                     onChange={(e) => setJurisdiction(e.target.value as JurisdictionCode)}
-                    className="w-full h-11 px-3 bg-[#faf9f6] border border-[#c8c1b4] text-sm text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
+                    className="w-full h-11 px-3 bg-paper border border-hairline-strong rounded-[2px] text-[13px] text-ink focus:outline-none focus:border-petrol"
                   >
                     <option value="EU">EU — EMA / REACH</option>
                     <option value="UK">UK — MHRA</option>
@@ -199,7 +231,7 @@ export function AccessClient({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="inst-reg" className="block text-xs font-medium text-[#08101c]">
+                  <label htmlFor="inst-reg" className="block text-[12px] font-medium text-ink">
                     Entity / Registry Identifier
                   </label>
                   <input
@@ -208,12 +240,12 @@ export function AccessClient({
                     value={registrationId}
                     onChange={(e) => setRegistrationId(e.target.value)}
                     placeholder="EORI / EIN / DSIR / Charity No."
-                    className="w-full h-11 px-3.5 bg-[#faf9f6] border border-[#c8c1b4] text-sm font-mono-data text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
+                    className="w-full h-11 px-3.5 bg-paper border border-hairline-strong rounded-[2px] text-[13px] font-mono text-ink focus:outline-none focus:border-petrol"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="inst-lic" className="block text-xs font-medium text-[#08101c]">
+                  <label htmlFor="inst-lic" className="block text-[12px] font-medium text-ink">
                     Licence / Permit Reference
                   </label>
                   <input
@@ -222,13 +254,13 @@ export function AccessClient({
                     value={licenceReference}
                     onChange={(e) => setLicenceReference(e.target.value)}
                     placeholder="e.g. CDSCO-F11 / ISO-17025"
-                    className="w-full h-11 px-3.5 bg-[#faf9f6] border border-[#c8c1b4] text-sm font-mono-data text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
+                    className="w-full h-11 px-3.5 bg-paper border border-hairline-strong rounded-[2px] text-[13px] font-mono text-ink focus:outline-none focus:border-petrol"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="inst-email" className="block text-xs font-medium text-[#08101c]">
+                <label htmlFor="inst-email" className="block text-[12px] font-medium text-ink">
                   Official Institutional Email
                 </label>
                 <input
@@ -238,12 +270,12 @@ export function AccessClient({
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
                   placeholder="procurement@institution.edu"
-                  className="w-full h-11 px-3.5 bg-[#faf9f6] border border-[#c8c1b4] text-sm text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
+                  className="w-full h-11 px-3.5 bg-paper border border-hairline-strong rounded-[2px] text-[13px] text-ink focus:outline-none focus:border-petrol"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="inst-docs" className="block text-xs font-medium text-[#08101c]">
+                <label htmlFor="inst-docs" className="block text-[12px] font-medium text-ink">
                   Supporting Document References (comma-separated)
                 </label>
                 <input
@@ -251,14 +283,14 @@ export function AccessClient({
                   required
                   value={docsInput}
                   onChange={(e) => setDocsInput(e.target.value)}
-                  className="w-full h-11 px-3.5 bg-[#faf9f6] border border-[#c8c1b4] text-sm text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
+                  className="w-full h-11 px-3.5 bg-paper border border-hairline-strong rounded-[2px] text-[13px] text-ink focus:outline-none focus:border-petrol"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-3 bg-[#08101c] text-[#f5f3ee] text-sm font-medium hover:bg-[#0e6f75] disabled:opacity-50 transition-colors"
+                className="px-6 py-3 bg-ink text-on-ink rounded-[2px] text-[13px] font-medium hover:bg-petrol disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {submitting ? 'Submitting Application…' : 'Submit Verification Request'}
               </button>
@@ -267,40 +299,42 @@ export function AccessClient({
 
           {/* Active Session & Demo Institution Switcher */}
           <aside className="lg:col-span-5 space-y-8">
-            <div className="bg-[#f2f0eb] border border-[#c8c1b4] p-6 space-y-4">
-              <div className="flex items-baseline justify-between gap-4 border-b border-[#ded9cf] pb-3">
-                <h3 className="font-display text-2xl font-medium text-[#08101c]">
-                  Current Session
-                </h3>
+            <div className="bg-mineral border border-hairline-strong rounded-[2px] p-6 space-y-4">
+              <div className="flex items-baseline justify-between gap-4 border-b border-hairline-strong pb-3">
+                <h3 className="font-serif text-[24px] text-ink">Current Session</h3>
                 {session.authenticated && (
                   <button
                     type="button"
                     onClick={clearSession}
-                    className="text-xs font-medium text-[#4f5866] hover:text-[#08101c] underline underline-offset-4"
+                    className="text-[12px] font-medium text-secondary hover:text-ink underline underline-offset-4 cursor-pointer"
                   >
                     Sign Out
                   </button>
                 )}
               </div>
-              <div className="text-xs space-y-1.5">
-                <p className="text-[#4f5866]">
-                  Actor: <span className="font-medium text-[#08101c]">{session.actorLabel}</span>
+              <div className="text-[12px] space-y-1.5">
+                <p className="text-secondary">
+                  Actor: <span className="font-medium text-ink">{session.actorLabel}</span>
                 </p>
-                <p className="text-[#4f5866]">
-                  Role: <span className="font-mono-data text-[#08101c]">{session.role}</span>
+                <p className="text-secondary">
+                  Role: <span className="font-mono text-ink">{session.role}</span>
                 </p>
               </div>
-              <div className="pt-2 flex flex-col gap-2 text-xs">
+              <div className="pt-2 flex flex-col gap-2 text-[12px]">
                 <Link
                   href="/procurement"
-                  className="inline-flex items-center gap-1.5 font-medium text-[#0e6f75] hover:text-[#08101c] transition-colors"
+                  className="inline-flex items-center gap-1.5 font-medium text-petrol hover:text-ink transition-colors"
                 >
                   <span>Open Procurement Workspace</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <p className="text-[11px] text-[#525c6b]">
-                  Compliance approvals and jurisdiction holds are restricted to authorised staff; see{' '}
-                  <Link href="/about#governance" className="underline underline-offset-2 hover:text-[#08101c]">
+                <p className="text-[11px] text-muted">
+                  Compliance approvals and jurisdiction holds are restricted to authorised
+                  staff; see{' '}
+                  <Link
+                    href="/about#governance"
+                    className="underline underline-offset-2 hover:text-ink"
+                  >
                     Governance &amp; Oversight
                   </Link>
                   .
@@ -310,31 +344,32 @@ export function AccessClient({
 
             <div className="space-y-4">
               <div className="space-y-1">
-                <h3 className="font-display text-2xl font-medium text-[#08101c]">
+                <h3 className="font-serif text-[24px] text-ink">
                   Synthetic Demo Institutions
                 </h3>
-                <p className="text-xs text-[#4f5866]">
-                  Preview institutional tenant isolation inside Procurement without bypassing server-side compliance gates.
+                <p className="text-[12px] text-secondary">
+                  Preview institutional tenant isolation inside Procurement without
+                  bypassing server-side compliance gates.
                 </p>
               </div>
-              <div className="divide-y divide-[#ded9cf] border border-[#ded9cf] bg-white">
+              <div className="divide-y divide-hairline border border-hairline-strong rounded-[2px] bg-surface">
                 {institutions.map((inst) => (
                   <div key={inst.id} className="p-4 space-y-2">
                     <div className="flex items-baseline justify-between gap-2">
-                      <p className="text-sm font-medium text-[#08101c]">{inst.name}</p>
-                      <span className="font-mono-data text-[11px] text-[#525c6b]">
+                      <p className="text-[14px] font-medium text-ink">{inst.name}</p>
+                      <span className="font-mono text-[11px] text-muted">
                         {inst.jurisdiction}
                       </span>
                     </div>
-                    <p className="text-xs text-[#4f5866]">
+                    <p className="text-[12px] text-secondary">
                       {inst.type} · Status:{' '}
-                      <span className="font-mono-data text-[#08101c]">{inst.status}</span>
+                      <span className="font-mono text-ink">{inst.status}</span>
                     </p>
                     {inst.isSyntheticDemo && (
                       <button
                         type="button"
                         onClick={() => activateDemoSession(inst.id)}
-                        className="mt-1 px-3 py-1.5 border border-[#08101c] text-xs font-medium text-[#08101c] hover:bg-[#08101c] hover:text-[#f5f3ee] transition-colors"
+                        className="mt-1 px-3 py-1.5 border border-ink rounded-[2px] text-[12px] font-medium text-ink hover:bg-ink hover:text-on-ink transition-colors cursor-pointer"
                       >
                         Preview as Demo Institution
                       </button>

@@ -1,58 +1,45 @@
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { MotionProvider } from '@/components/MotionProvider';
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const ibmMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-ibm-mono',
-  display: 'swap',
-});
-
 export const metadata: Metadata = {
-  title: 'Kallisto Molecular — Institutional Peptide Research & Provenance',
+  title: 'Kallisto Molecular — The Molecular Atlas for Institutional Peptide Research',
   description:
-    'Institution-facing peptide research catalogue, verified molecular dossiers, analytical provenance, and jurisdiction-gated compliance platform.',
+    'Institution-facing peptide research atlas, primary-source molecular monographs, analytical provenance documentation, and default-deny jurisdiction compliance across US, India, UK, and EU.',
   openGraph: {
-    title: 'Kallisto Molecular — Institutional Peptide Research & Provenance',
+    title: 'Kallisto Molecular — The Molecular Atlas',
     description:
-      'Institution-facing peptide research catalogue, verified molecular dossiers, analytical provenance, and jurisdiction-gated compliance platform.',
+      'Every molecule has an identity. Every claim has a source. Institutional peptide research monographs anchored on BPC-157, TB-500, and Thymosin β4.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kallisto Molecular',
+    title: 'Kallisto Molecular — The Molecular Atlas',
     description:
-      'Institution-facing peptide research catalogue, verified molecular dossiers, analytical provenance, and jurisdiction-gated compliance platform.',
+      'Every molecule has an identity. Every claim has a source. Institutional peptide research monographs and provenance.',
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} ${ibmMono.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400..700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col bg-[#08101c] text-[#161d27] antialiased"
+        className="min-h-screen flex flex-col bg-paper text-primary antialiased"
       >
         <MotionProvider>
           <SiteHeader />

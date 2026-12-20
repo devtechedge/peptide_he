@@ -3,14 +3,25 @@
 import type { EligibilityState } from '@/lib/domain/types';
 
 const LABEL_MAP: Record<EligibilityState, { text: string; glyph: string; tone: string }> = {
-  discovery: { text: 'Discovery — Unavailable', glyph: '○', tone: 'text-[#4f5866]' },
-  legal_review: { text: 'Legal Review — Unavailable', glyph: '◐', tone: 'text-[#8a560f]' },
-  document_review: { text: 'Document Review — Unavailable', glyph: '◑', tone: 'text-[#1e4b73]' },
-  jurisdiction_approval: { text: 'Final Approval Pending', glyph: '◕', tone: 'text-[#0e6f75]' },
-  active: { text: 'Active — Eligible', glyph: '●', tone: 'text-[#155e42]' },
-  suspended: { text: 'Suspended — Blocked', glyph: '■', tone: 'text-[#8c2633]' },
-  rejected: { text: 'Rejected — Blocked', glyph: '✕', tone: 'text-[#751d28]' },
-  expired: { text: 'Expired — Blocked', glyph: '△', tone: 'text-[#8a560f]' },
+  discovery: { text: 'Discovery — Unavailable', glyph: '○', tone: 'text-muted' },
+  legal_review: { text: 'Legal Review — Unavailable', glyph: '◐', tone: 'text-review' },
+  document_review: { text: 'Document Review — Unavailable', glyph: '◑', tone: 'text-pending' },
+  jurisdiction_approval: { text: 'Final Approval Pending', glyph: '◕', tone: 'text-petrol' },
+  active: { text: 'Active — Eligible', glyph: '●', tone: 'text-verified' },
+  suspended: { text: 'Suspended — Blocked', glyph: '■', tone: 'text-blocked' },
+  rejected: { text: 'Rejected — Blocked', glyph: '✕', tone: 'text-blocked' },
+  expired: { text: 'Expired — Blocked', glyph: '△', tone: 'text-review' },
+};
+
+const DARK_TONE_MAP: Record<EligibilityState, string> = {
+  discovery: 'text-on-ink-muted',
+  legal_review: 'text-metal-soft',
+  document_review: 'text-on-ink',
+  jurisdiction_approval: 'text-sage',
+  active: 'text-sage-soft',
+  suspended: 'text-rose-300',
+  rejected: 'text-rose-300',
+  expired: 'text-metal-soft',
 };
 
 export function EligibilityText({
@@ -21,21 +32,11 @@ export function EligibilityText({
   dark?: boolean;
 }) {
   const info = LABEL_MAP[state];
-  const darkTone: Record<EligibilityState, string> = {
-    discovery: 'text-[#b7c2d0]',
-    legal_review: 'text-[#f0c070]',
-    document_review: 'text-[#90c3f0]',
-    jurisdiction_approval: 'text-[#4ec3c7]',
-    active: 'text-[#7fd4ab]',
-    suspended: 'text-[#f09aa5]',
-    rejected: 'text-[#f09aa5]',
-    expired: 'text-[#f0c070]',
-  };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 text-xs font-medium whitespace-nowrap ${
-        dark ? darkTone[state] : info.tone
+      className={`inline-flex items-center gap-1.5 text-[12px] font-medium whitespace-nowrap ${
+        dark ? DARK_TONE_MAP[state] : info.tone
       }`}
     >
       <span aria-hidden="true" className="text-[11px] leading-none">

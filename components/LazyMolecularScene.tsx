@@ -1,41 +1,39 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
-import type { Compound } from '@/lib/domain/types';
+import type { MolecularSceneProps } from './MolecularScene';
 
-interface LazyMolecularSceneProps {
-  motif?: Compound['visualMotif'];
-  accentHex?: string;
-  residueCount?: number;
-  className?: string;
-  interactive?: boolean;
-  label?: string;
+function ScenePlaceholder({
+  theme = 'light',
+  className = '',
+}: Pick<MolecularSceneProps, 'theme' | 'className'>) {
+  return (
+    <div
+      className={`relative w-full h-full overflow-hidden ${
+        theme === 'dark' ? 'bg-ink' : 'bg-mineral/70'
+      } ${className}`}
+      aria-hidden="true"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/atlas-hero-quartz-helix.jpg"
+        alt=""
+        className={`w-full h-full object-cover ${
+          theme === 'dark' ? 'opacity-45 mix-blend-luminosity' : 'opacity-75'
+        }`}
+      />
+    </div>
+  );
 }
 
 const DynamicMolecularScene = dynamic(
   () => import('./MolecularScene').then((m) => m.MolecularScene),
   {
     ssr: false,
-    loading: () => (
-      <div className="relative h-full w-full overflow-hidden bg-[#0b1524]">
-        <Image
-          src="/images/peptide-helix-macro.jpg"
-          alt="Representative conceptual peptide sculpture preview"
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          referrerPolicy="no-referrer"
-          className="object-cover opacity-55"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08101c]/80 via-transparent to-[#08101c]/20"
-        />
-      </div>
-    ),
+    loading: () => <ScenePlaceholder />,
   }
 );
 
-export function LazyMolecularScene(props: LazyMolecularSceneProps) {
+export function LazyMolecularScene(props: MolecularSceneProps) {
   return <DynamicMolecularScene {...props} />;
 }

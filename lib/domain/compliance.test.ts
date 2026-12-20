@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COMPOUNDS, getCompoundBySlug } from './compounds-data';
-import { INTELLIGENCE_ENTRIES } from './intelligence-data';
+import { INTELLIGENCE_ENTRIES, getSortedIntelligenceEntries } from './intelligence-data';
 import { createAuditEntry, verifyAuditChain } from './audit';
 import {
   analyzeComparisonGaps,
@@ -222,7 +222,8 @@ test('October 2026 HHS Appendix A interim policy and BPC-157 PRISMA review are a
   assert.ok(hhs.keyTakeaways.some((t) => /NOT FDA approval/i.test(t)));
 
   const bpc = getCompoundBySlug('bpc-157')!;
-  assert.ok(bpc.humanClinicalEvidence.includes('N≈30'));
+  assert.ok(bpc.humanClinicalEvidence.includes('N = 30'));
+  assert.ok(bpc.humanClinicalEvidence.includes('PMID 42885452'));
   assert.ok(bpc.jurisdictionNotes.US.summary.includes('NOT FDA approval'));
   assert.ok(bpc.jurisdictionNotes.IN.summary.includes('Drugs and Cosmetics Act (1940)'));
 });
@@ -232,5 +233,28 @@ test('TB-500 and Thymosin beta-4 never share identical CAS numbers or sequences'
   for (const c of COMPOUNDS) {
     assert.ok(!seenCas.has(c.casFreeBase), `Duplicate CAS ${c.casFreeBase} for ${c.slug}`);
     seenCas.add(c.casFreeBase);
+  }
+});
+
+test('TB-500 acetate salt MW is distinct from free base and BPC-157 cites PMID 42885452', () => {
+  const tb500 = getCompoundBySlug('tb-500')!;
+  assert.equal(tb500.molecularWeight, 889.02);
+  assert.ok(tb500.molecularWeightSaltForm?.includes('949.1'));
+
+  const bpc = getCompoundBySlug('bpc-157')!;
+  assert.ok(
+    bpc.references.some((r) => r.identifier?.includes('42885452') || r.url.includes('42885452'))
+  );
+  assert.ok(bpc.wadaClass.includes('S0'));
+  assert.ok(tb500.wadaClass.includes('S2.3'));
+});
+
+test('getSortedIntelligenceEntries returns entries strictly sorted descending by publishedDate', () => {
+  const sorted = getSortedIntelligenceEntries();
+  for (let i = 1; i < sorted.length; i++) {
+    assert.ok(
+      sorted[i - 1].publishedDate >= sorted[i].publishedDate,
+      `Expected ${sorted[i - 1].publishedDate} >= ${sorted[i].publishedDate}`
+    );
   }
 });

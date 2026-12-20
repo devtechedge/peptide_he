@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Check, Link2, X } from 'lucide-react';
 import { analyzeComparisonGaps } from '@/lib/domain/compliance';
 import { EligibilityText, RegulatoryClassLabel } from './ComplianceChip';
-import { PageHero } from './PageHero';
+import { EditorialReveal, HairlineRule } from './MotionPrimitives';
 import type { Compound, JurisdictionEligibility } from '@/lib/domain/types';
 
 export function CompareClient({
@@ -55,23 +55,46 @@ export function CompareClient({
   };
 
   return (
-    <div className="bg-[#faf9f6] min-h-screen text-[#161d27]">
-      <PageHero
-        eyebrow="Side-by-Side Analysis"
-        title="Compare up to four compounds."
-        description="Evaluate verified molecular identities, evidence tiers, regulatory status across all four monitored jurisdictions, and explicitly surfaced missing fields without transferring evidence across distinct substances."
-      />
+    <div className="bg-paper min-h-screen text-primary">
+      {/* Mineral Workbench Header */}
+      <section
+        data-header-surface="mineral"
+        className="bg-mineral border-b border-hairline-strong pt-12 pb-12 lg:pt-16 lg:pb-14"
+      >
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <EditorialReveal className="max-w-3xl space-y-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-petrol">
+              Analytical Workbench · Side-by-Side Matrix
+            </p>
+            <h1 className="font-serif text-[clamp(2.35rem,4.4vw,3.9rem)] leading-[1.06] tracking-[-0.025em] text-ink [text-wrap:balance]">
+              Compare up to four <em className="italic text-petrol">distinct</em>{' '}
+              molecules.
+            </h1>
+            <p className="text-[15px] sm:text-[16px] leading-[1.68] text-secondary">
+              Inspect verified sequence lengths, free-base vs. salt-form molecular masses,
+              WADA status, and live jurisdiction eligibility without transferring evidence
+              across separate compounds.
+            </p>
+          </EditorialReveal>
+          <HairlineRule className="mt-10" colorClass="bg-hairline-strong" />
+        </div>
+      </section>
 
-      <div className="mx-auto max-w-[1360px] px-6 md:px-10 py-12 space-y-10">
+      <div
+        data-header-surface="light"
+        className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-12 space-y-10"
+      >
         {/* Selector Strip */}
-        <div className="space-y-4 border-b border-[#ded9cf] pb-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#47505c]">
-            <span>Select up to 4 compounds ({selected.length}/4 active)</span>
+        <div className="space-y-4 border-b border-hairline-strong pb-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] text-secondary">
+            <span className="font-mono tabular-nums">
+              Select up to 4 compounds ({selected.length}/4 active)
+            </span>
             <div className="flex flex-wrap items-center gap-5">
               <button
                 type="button"
                 onClick={() => setSelectedSlugs(['bpc-157', 'tb-500', 'thymosin-beta-4'])}
-                className="text-[#08101c] font-medium hover:text-[#0e6f75] transition-colors"
+                className="text-ink font-medium hover:text-petrol transition-colors cursor-pointer"
               >
                 Load Core Triad (BPC-157 · TB-500 · TB-4)
               </button>
@@ -79,12 +102,12 @@ export function CompareClient({
                 type="button"
                 onClick={copyShareUrl}
                 disabled={selected.length === 0}
-                className="inline-flex items-center gap-1.5 text-[#08101c] font-medium hover:text-[#0e6f75] disabled:opacity-40 transition-colors"
+                className="inline-flex items-center gap-1.5 text-ink font-medium hover:text-petrol disabled:opacity-40 transition-colors cursor-pointer"
               >
                 {copiedLink ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#155e42]" />
-                    <span className="text-[#155e42]">Link Copied</span>
+                    <Check className="h-3.5 w-3.5 text-verified" />
+                    <span className="text-verified">Link Copied</span>
                   </>
                 ) : (
                   <>
@@ -106,12 +129,12 @@ export function CompareClient({
                   type="button"
                   disabled={disabled}
                   onClick={() => toggleCompound(c.slug)}
-                  className={`px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap ${
+                  className={`px-3 py-1.5 text-[12px] font-medium border rounded-[2px] transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'bg-[#08101c] text-[#faf9f6] border-[#08101c]'
+                      ? 'bg-ink text-on-ink border-ink'
                       : disabled
-                      ? 'bg-[#f2f0eb] text-[#9b958a] border-[#ded9cf] cursor-not-allowed'
-                      : 'bg-[#faf9f6] text-[#252c36] border-[#c8c1b4] hover:border-[#08101c]'
+                      ? 'bg-mineral text-muted/60 border-hairline cursor-not-allowed'
+                      : 'bg-surface text-secondary border-hairline-strong hover:border-ink hover:text-ink'
                   }`}
                 >
                   {c.name}
@@ -123,7 +146,7 @@ export function CompareClient({
 
         {/* Identity Separation Warning */}
         {gapReport.distinctFamilyNote && (
-          <div className="bg-[#f2f0eb] border border-[#c8c1b4] p-5 text-sm text-[#161d27] leading-relaxed">
+          <div className="bg-mineral border border-hairline-strong rounded-[2px] p-5 text-[14px] text-ink leading-relaxed">
             <strong className="font-semibold">Identity Separation Notice: </strong>
             {gapReport.distinctFamilyNote}
           </div>
@@ -131,27 +154,27 @@ export function CompareClient({
 
         {/* Comparison Matrix with sticky left column */}
         {selected.length === 0 ? (
-          <div className="py-16 text-center text-sm text-[#47505c]">
+          <div className="py-16 text-center text-[14px] text-secondary">
             Select at least one compound above to compare specifications.
           </div>
         ) : (
-          <div className="overflow-x-auto border border-[#ded9cf] bg-white">
-            <table className="w-full min-w-[740px] text-left border-collapse">
+          <div className="overflow-x-auto border border-hairline-strong rounded-[2px] bg-surface">
+            <table className="w-full min-w-[760px] text-left border-collapse">
               <thead>
-                <tr className="bg-[#f2f0eb] border-b border-[#ded9cf]">
-                  <th className="sticky left-0 z-10 bg-[#f2f0eb] w-48 p-4 text-xs font-medium text-[#47505c] align-top border-r border-[#ded9cf]">
+                <tr className="bg-mineral border-b border-hairline-strong">
+                  <th className="sticky left-0 z-10 bg-mineral w-52 p-4 font-mono text-[11px] uppercase tracking-[0.12em] font-medium text-secondary align-top border-r border-hairline-strong">
                     Specification Field
                   </th>
                   {selected.map((c) => (
-                    <th key={c.slug} className="p-4 align-top border-l border-[#ded9cf]">
+                    <th key={c.slug} className="p-4 align-top border-l border-hairline-strong">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <span className="font-mono-data text-[11px] text-[#5d6774] block">
+                          <span className="font-mono text-[11px] text-muted block tabular-nums">
                             {c.code}
                           </span>
                           <Link
                             href={`/compounds/${c.slug}`}
-                            className="font-display text-2xl font-medium text-[#08101c] hover:text-[#0e6f75] transition-colors"
+                            className="font-serif text-[24px] leading-tight text-ink hover:text-petrol transition-colors"
                           >
                             {c.name}
                           </Link>
@@ -160,7 +183,7 @@ export function CompareClient({
                           type="button"
                           onClick={() => toggleCompound(c.slug)}
                           aria-label={`Remove ${c.name} from comparison`}
-                          className="p-1 text-[#5d6774] hover:text-[#08101c]"
+                          className="p-1 text-muted hover:text-ink cursor-pointer"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -169,108 +192,122 @@ export function CompareClient({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e5e0d7] text-xs">
+              <tbody className="divide-y divide-hairline text-[12px]">
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
                     Regulatory Class
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] text-[#08101c]">
+                    <td key={c.slug} className="p-4 border-l border-hairline text-ink">
                       {RegulatoryClassLabel(c.regulatoryClass)}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
                     Evidence Tier
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] font-medium text-[#08101c]">
+                    <td key={c.slug} className="p-4 border-l border-hairline font-medium text-ink">
                       {c.evidenceTier}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
                     CAS (Free Base)
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] font-mono-data text-[#08101c]">
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono text-ink tabular-nums">
                       {c.casFreeBase}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
                     CAS (Salt Form)
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] font-mono-data">
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono tabular-nums">
                       {c.casSalt ? (
-                        <span className="text-[#08101c]">{c.casSalt}</span>
+                        <span className="text-ink">{c.casSalt}</span>
                       ) : (
-                        <span className="text-[#8a560f]">△ Data not available</span>
+                        <span className="text-review">△ Data not available</span>
                       )}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
-                    Molecular Weight
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
+                    Molecular Weight (Free Base)
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] font-mono-data text-[#08101c]">
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono text-ink tabular-nums">
                       {c.molecularWeight.toFixed(2)} g/mol
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
-                    Residue Count
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
+                    Salt Form MW
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] font-mono-data text-[#08101c]">
-                      {c.residueCount} aa
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
-                    Sequence
-                  </td>
-                  {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] font-mono-data text-[#252c36] break-all">
-                      {c.sequenceOneLetter}
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
-                    UniProt ID
-                  </td>
-                  {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] font-mono-data">
-                      {c.uniprotId ? (
-                        <span className="text-[#08101c]">{c.uniprotId}</span>
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono tabular-nums">
+                      {c.molecularWeightSaltForm ? (
+                        <span className="text-petrol font-medium">{c.molecularWeightSaltForm}</span>
                       ) : (
-                        <span className="text-[#8a560f]">△ Data not available</span>
+                        <span className="text-muted">Not specified / Free base ref.</span>
                       )}
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
+                    Residue Count
+                  </td>
+                  {selected.map((c) => (
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono text-ink tabular-nums">
+                      {c.residueCount} aa
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
+                    Sequence
+                  </td>
+                  {selected.map((c) => (
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono text-secondary break-all">
+                      {c.sequenceOneLetter}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
+                    UniProt ID
+                  </td>
+                  {selected.map((c) => (
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono">
+                      {c.uniprotId ? (
+                        <span className="text-ink">{c.uniprotId}</span>
+                      ) : (
+                        <span className="text-review">△ Data not available</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
                     WADA 2026
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] text-[#252c36]">
+                    <td key={c.slug} className="p-4 border-l border-hairline text-ink">
                       {c.wadaClass}
                     </td>
                   ))}
                 </tr>
                 {(['US', 'IN', 'UK', 'EU'] as const).map((jur) => (
                   <tr key={jur}>
-                    <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] border-r border-[#ded9cf]">
+                    <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
                       {jur === 'IN' ? 'IN (CDSCO) State' : `${jur} Eligibility State`}
                     </td>
                     {selected.map((c) => {
@@ -278,7 +315,7 @@ export function CompareClient({
                         (e) => e.compoundSlug === c.slug && e.jurisdiction === jur
                       );
                       return (
-                        <td key={c.slug} className="p-4 border-l border-[#e5e0d7]">
+                        <td key={c.slug} className="p-4 border-l border-hairline">
                           {row ? <EligibilityText state={row.state} /> : 'Data not available'}
                         </td>
                       );
@@ -286,11 +323,11 @@ export function CompareClient({
                   </tr>
                 ))}
                 <tr>
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] p-4 font-medium text-[#47505c] align-top border-r border-[#ded9cf]">
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary align-top border-r border-hairline-strong">
                     Exposed Evidence Gaps
                   </td>
                   {selected.map((c) => (
-                    <td key={c.slug} className="p-4 border-l border-[#e5e0d7] align-top text-[#47505c]">
+                    <td key={c.slug} className="p-4 border-l border-hairline align-top text-secondary">
                       <ul className="space-y-1.5">
                         {c.missingOrUnverified.map((m) => (
                           <li key={m}>△ {m}</li>
@@ -304,8 +341,10 @@ export function CompareClient({
           </div>
         )}
 
-        <p className="text-xs text-[#5d6774]">
-          Gap audit across selection: <span className="font-mono-data">{gapReport.unverifiedCount}</span> unverified or absent data items explicitly surfaced.
+        <p className="text-[12px] text-muted">
+          Gap audit across selection:{' '}
+          <span className="font-mono tabular-nums text-ink">{gapReport.unverifiedCount}</span>{' '}
+          unverified or absent data items explicitly surfaced.
         </p>
       </div>
     </div>

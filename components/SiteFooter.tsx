@@ -1,69 +1,91 @@
 import Link from 'next/link';
-import { Hexagon } from 'lucide-react';
+
+const ATLAS_LINKS = [
+  { href: '/catalogue', label: 'Molecular Catalogue' },
+  { href: '/compounds/bpc-157', label: 'BPC-157 Monograph' },
+  { href: '/compounds/tb-500', label: 'TB-500 Monograph' },
+  { href: '/compounds/thymosin-beta-4', label: 'Thymosin β4 Monograph' },
+  { href: '/compare', label: 'Identity Comparison' },
+] as const;
+
+const INSTITUTION_LINKS = [
+  { href: '/intelligence', label: 'Regulatory Intelligence' },
+  { href: '/provenance', label: 'Analytical Provenance' },
+  { href: '/access', label: 'Institutional Access' },
+  { href: '/procurement', label: 'Procurement & Enquiries' },
+  { href: '/about', label: 'About & Governance' },
+] as const;
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[#08101c] text-[#c3cedc] border-t border-[#1e3047]">
-      <div className="mx-auto max-w-[1360px] px-6 md:px-10 py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-[#1e3047]">
-          <div className="md:col-span-5 space-y-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 font-display text-3xl text-[#faf9f6] tracking-tight"
-            >
-              <Hexagon aria-hidden="true" className="h-5 w-5 stroke-[1.5] text-[#4ec3c7]" />
-              <span>Kallisto Molecular</span>
-            </Link>
-            <p className="text-sm text-[#a6b5c7] leading-[1.65] max-w-md">
-              Independent institutional peptide research, scientific dossier curation, analytical provenance, and jurisdiction-gated compliance architecture.
+    <footer
+      data-header-surface="dark"
+      className="bg-ink text-on-ink border-t border-ink-line"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="md:col-span-5 space-y-5">
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-serif text-[26px] leading-none tracking-[-0.02em] text-on-ink">
+                Kallisto
+              </span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-metal-soft">
+                Molecular
+              </span>
+            </div>
+            <p className="max-w-md text-[14px] leading-relaxed text-on-ink-muted">
+              An institutional peptide research atlas providing primary-source molecular
+              monographs, analytical provenance frameworks, and default-deny jurisdiction
+              compliance across the United States, India, the United Kingdom, and the
+              European Union.
             </p>
-            <p className="text-xs text-[#94a6bc] leading-[1.65] max-w-md">
-              Research institutions only. A &ldquo;Research Use Only&rdquo; label is not a legal exemption under US FDA, India CDSCO Drugs &amp; Cosmetics Act (1940), UK MHRA, or EU legislation. BPC-157 is prohibited in sport under WADA S0; Thymosin-β4 and TB-500 are prohibited under WADA S2.3. No therapeutic claims, consumer supply, or dosing instructions are provided.
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-metal-soft">
+              Laboratory &amp; Institutional Research Use Only · No Clinical Claims
             </p>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
-            <h2 className="text-xs font-medium tracking-[0.06em] uppercase text-[#faf9f6]">
-              Research
+          <div className="md:col-span-3 space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-on-ink-muted">
+              The Atlas
             </h2>
-            <ul className="space-y-2.5 text-sm text-[#a6b5c7]">
-              <li><Link href="/catalogue" className="hover:text-[#faf9f6] transition-colors">Molecular Catalogue</Link></li>
-              <li><Link href="/compare" className="hover:text-[#faf9f6] transition-colors">Compare Molecules</Link></li>
-              <li><Link href="/intelligence" className="hover:text-[#faf9f6] transition-colors">Research Intelligence</Link></li>
-              <li><Link href="/provenance" className="hover:text-[#faf9f6] transition-colors">Quality &amp; Provenance</Link></li>
+            <ul className="space-y-2.5 text-[14px]">
+              {ATLAS_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-on-ink/85 hover:text-metal-soft transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="md:col-span-2 space-y-3">
-            <h2 className="text-xs font-medium tracking-[0.06em] uppercase text-[#faf9f6]">
-              Core Monographs
+          <div className="md:col-span-4 space-y-4">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-on-ink-muted">
+              Institutional Desk
             </h2>
-            <ul className="space-y-2.5 text-sm text-[#a6b5c7]">
-              <li><Link href="/compounds/bpc-157" className="hover:text-[#faf9f6] transition-colors">BPC-157</Link></li>
-              <li><Link href="/compounds/tb-500" className="hover:text-[#faf9f6] transition-colors">TB-500 (Ac-LKKTETQ)</Link></li>
-              <li><Link href="/compounds/thymosin-beta-4" className="hover:text-[#faf9f6] transition-colors">Thymosin β4 (43 aa)</Link></li>
-              <li><Link href="/compounds/retatrutide" className="hover:text-[#faf9f6] transition-colors">Retatrutide</Link></li>
+            <ul className="space-y-2.5 text-[14px]">
+              {INSTITUTION_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-on-ink/85 hover:text-metal-soft transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
-
-          <div className="md:col-span-3 space-y-3">
-            <h2 className="text-xs font-medium tracking-[0.06em] uppercase text-[#faf9f6]">
-              Institution
-            </h2>
-            <ul className="space-y-2.5 text-sm text-[#a6b5c7]">
-              <li><Link href="/about" className="hover:text-[#faf9f6] transition-colors">About &amp; Standards</Link></li>
-              <li><Link href="/access" className="hover:text-[#faf9f6] transition-colors">Institutional Access</Link></li>
-              <li><Link href="/procurement" className="hover:text-[#faf9f6] transition-colors">Procurement Workspace</Link></li>
-            </ul>
-            <p className="pt-2 text-[11px] text-[#8fa2b8] leading-relaxed">
-              Demo Mode: workflow state uses a local file-backed JSON store; records labelled Synthetic Demo are illustrative non-genuine records.
-            </p>
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#94a6bc]">
-          <p>© 2026 Kallisto Molecular. All rights reserved.</p>
-          <p>Scientific literature &amp; regulatory baselines reviewed 20 December 2026 · US · IN · UK · EU</p>
+        <div className="mt-14 flex flex-col gap-4 border-t border-ink-line pt-7 text-[12px] text-on-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Kallisto Molecular. All rights reserved.</p>
+          <p className="font-mono text-[11px] tracking-[0.06em]">
+            Demo Persistence Mode · Synthetic Reference Lots Clearly Labelled
+          </p>
         </div>
       </div>
     </footer>

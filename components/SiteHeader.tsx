@@ -1,150 +1,247 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Hexagon, Menu, X } from 'lucide-react';
-import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+
+type HeaderSurface = 'light' | 'mineral' | 'dark' | 'petrol';
 
 const NAV_LINKS = [
   { href: '/catalogue', label: 'Catalogue' },
+  { href: '/compare', label: 'Compare' },
   { href: '/intelligence', label: 'Intelligence' },
   { href: '/provenance', label: 'Provenance' },
-  { href: '/compare', label: 'Compare' },
   { href: '/about', label: 'About' },
-];
+] as const;
+
+const SURFACE_CLASSES: Record<
+  HeaderSurface,
+  {
+    shell: string;
+    brand: string;
+    link: string;
+    linkActive: string;
+    cta: string;
+    mobileToggle: string;
+    drawer: string;
+    drawerBorder: string;
+  }
+> = {
+  light: {
+    shell: 'bg-paper/90 backdrop-blur-md border-b border-hairline',
+    brand: 'text-ink',
+    link: 'text-secondary hover:text-ink',
+    linkActive: 'text-ink border-b border-petrol',
+    cta: 'bg-ink text-on-ink hover:bg-petrol',
+    mobileToggle: 'text-ink border-hairline-strong',
+    drawer: 'bg-paper text-ink',
+    drawerBorder: 'border-hairline',
+  },
+  mineral: {
+    shell: 'bg-mineral/92 backdrop-blur-md border-b border-hairline-strong/80',
+    brand: 'text-ink',
+    link: 'text-secondary hover:text-ink',
+    linkActive: 'text-ink border-b border-petrol',
+    cta: 'bg-ink text-on-ink hover:bg-petrol',
+    mobileToggle: 'text-ink border-hairline-strong',
+    drawer: 'bg-mineral text-ink',
+    drawerBorder: 'border-hairline-strong/70',
+  },
+  dark: {
+    shell: 'bg-ink/90 backdrop-blur-md border-b border-ink-line',
+    brand: 'text-on-ink',
+    link: 'text-on-ink-muted hover:text-on-ink',
+    linkActive: 'text-on-ink border-b border-metal',
+    cta: 'bg-metal text-ink hover:bg-metal-soft',
+    mobileToggle: 'text-on-ink border-ink-line',
+    drawer: 'bg-ink text-on-ink',
+    drawerBorder: 'border-ink-line',
+  },
+  petrol: {
+    shell: 'bg-petrol/92 backdrop-blur-md border-b border-petrol-line',
+    brand: 'text-on-ink',
+    link: 'text-on-ink-muted hover:text-on-ink',
+    linkActive: 'text-on-ink border-b border-metal-soft',
+    cta: 'bg-paper text-petrol hover:bg-mineral',
+    mobileToggle: 'text-on-ink border-petrol-line',
+    drawer: 'bg-petrol text-on-ink',
+    drawerBorder: 'border-petrol-line',
+  },
+};
+
+function isValidSurface(value: string | null): value is HeaderSurface {
+  return value === 'light' || value === 'mineral' || value === 'dark' || value === 'petrol';
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [surface, setSurface] = useState<HeaderSurface>('light');
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
-  const isDarkHero = pathname === '/';
+  const mobileOpen = openPathname === pathname;
+
+  useEffect(() => {
+    const sampleSurface = () => {
+      const y = window.scrollY;
+      setScrolled(y > 20);
+
+      const probeY = 48;
+      const nodes = document.querySelectorAll<HTMLElement>('[data-header-surface]');
+      let matched: HeaderSurface | null = null;
+
+      for (const el of nodes) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          const val = el.getAttribute('data-header-surface');
+          if (isValidSurface(val)) {
+            matched = val;
+            break;
+          }
+        }
+      }
+
+      if (!matched) {
+        // Fallback to first section near top or light paper
+        const first = nodes[0]?.getAttribute('data-header-surface') ?? null;
+        matched = isValidSurface(first) && y < 64 ? first : 'light';
+      }
+
+      setSurface(matched);
+    };
+
+    sampleSurface();
+    const raf = requestAnimationFrame(sampleSurface);
+    window.addEventListener('scroll', sampleSurface, { passive: true });
+    window.addEventListener('resize', sampleSurface, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', sampleSurface);
+      window.removeEventListener('resize', sampleSurface);
+    };
+  }, [pathname]);
+
+  const theme = SURFACE_CLASSES[surface];
 
   return (
-    <>
-      <header
-        className={`sticky top-0 z-40 h-16 border-b transition-colors duration-200 ${
-          isDarkHero
-            ? 'bg-[#08101c]/95 border-[#1e3047] text-[#f5f3ee]'
-            : 'bg-[#faf9f6]/95 border-[#ded9cf] text-[#161d27]'
-        }`}
-      >
-        <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between gap-8 px-6 md:px-10">
-          {/* Zone 1: Wordmark + geometric emblem */}
+    <header
+      data-header-active={surface}
+      className={`sticky top-0 z-50 w-full transition-colors duration-300 ${theme.shell} ${
+        scrolled ? 'shadow-[0_1px_0_rgba(17,28,37,0.04)]' : ''
+      }`}
+    >
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        {/* Zone 1: Brand Wordmark */}
+        <Link
+          href="/"
+          className={`flex items-center gap-2.5 whitespace-nowrap shrink-0 transition-colors ${theme.brand}`}
+        >
+          <span className="font-serif text-[20px] leading-none tracking-[-0.015em] font-medium">
+            Kallisto
+          </span>
+          <span className="text-[11px] font-medium uppercase tracking-[0.2em] opacity-70">
+            Molecular
+          </span>
+        </Link>
+
+        {/* Zone 2: Primary Navigation (5 items max) */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-7"
+        >
+          {NAV_LINKS.map((item) => {
+            const active =
+              pathname === item.href ||
+              pathname.startsWith(`${item.href}/`) ||
+              (item.href === '/catalogue' && pathname.startsWith('/compounds/'));
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap shrink-0 py-1 text-[13px] font-medium tracking-[0.01em] transition-colors ${
+                  active ? theme.linkActive : theme.link
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Single Primary Action */}
+        <div className="hidden lg:flex items-center shrink-0">
           <Link
-            href="/"
-            className="inline-flex items-center gap-2.5 font-display text-[23px] font-semibold tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e6f75]"
+            href="/access"
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 rounded-[2px] px-4 py-2 text-[12px] font-medium tracking-[0.03em] transition-colors ${theme.cta}`}
           >
-            <Hexagon
-              aria-hidden="true"
-              className={`h-[18px] w-[18px] stroke-[1.5] ${
-                isDarkHero ? 'text-[#4ec3c7]' : 'text-[#0e6f75]'
-              }`}
-            />
-            <span>Kallisto Molecular</span>
+            <span>Institutional Access</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-
-          {/* Zone 2: Public navigation (admin console intentionally excluded) */}
-          <nav
-            aria-label="Primary"
-            className="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-[0.01em]"
-          >
-            {NAV_LINKS.map((link) => {
-              const active =
-                pathname === link.href || pathname.startsWith(`${link.href}/`);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`relative py-1 whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0e6f75] ${
-                    isDarkHero
-                      ? active
-                        ? 'text-[#faf9f6]'
-                        : 'text-[#b7c4d4] hover:text-[#faf9f6]'
-                      : active
-                      ? 'text-[#08101c]'
-                      : 'text-[#47505c] hover:text-[#08101c]'
-                  }`}
-                >
-                  {link.label}
-                  {active && (
-                    <motion.span
-                      layoutId="nav-active-rule"
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                      className={`absolute left-0 right-0 -bottom-[2px] h-[1.5px] ${
-                        isDarkHero ? 'bg-[#4ec3c7]' : 'bg-[#0e6f75]'
-                      }`}
-                    />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Zone 3: Single primary action */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/access"
-              className={`hidden md:inline-flex items-center justify-center px-4 py-2 text-xs font-medium tracking-[0.02em] whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e6f75] ${
-                isDarkHero
-                  ? 'bg-[#faf9f6] text-[#08101c] hover:bg-[#e8e3d9]'
-                  : 'bg-[#08101c] text-[#faf9f6] hover:bg-[#19283e]'
-              }`}
-            >
-              Institutional Access
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-              className="md:hidden inline-flex h-12 w-12 items-center justify-center border border-current/20 transition-colors"
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
         </div>
-      </header>
 
+        {/* Mobile Drawer Toggle */}
+        <button
+          type="button"
+          onClick={() => setOpenPathname((prev) => (prev === pathname ? null : pathname))}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className={`inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-[2px] border transition-colors ${theme.mobileToggle}`}
+        >
+          {mobileOpen ? (
+            <X className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
+          <motion.nav
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-x-0 top-16 z-30 border-b border-[#1e3047] bg-[#08101c] text-[#f5f3ee] md:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className={`lg:hidden border-t px-5 pb-6 pt-3 sm:px-8 ${theme.drawer} ${theme.drawerBorder}`}
           >
-            <nav aria-label="Mobile" className="flex flex-col px-6 py-6 gap-0.5">
-              {[...NAV_LINKS, { href: '/procurement', label: 'Procurement' }].map(
-                (link) => {
-                  const active = pathname === link.href;
-                  return (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`min-h-[48px] flex items-center text-base font-medium border-b border-[#1e3047] transition-colors ${
-                        active ? 'text-[#4ec3c7]' : 'text-[#d4dce6] hover:text-white'
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  );
-                }
-              )}
-              <Link
-                href="/access"
-                onClick={() => setMobileOpen(false)}
-                className="mt-5 inline-flex min-h-[48px] items-center justify-center bg-[#faf9f6] text-[#08101c] px-4 py-3 text-sm font-medium hover:bg-[#e8e3d9] transition-colors"
-              >
-                Institutional Access
-              </Link>
-            </nav>
-          </motion.div>
+            <div className="flex flex-col divide-y divide-current/10">
+              {NAV_LINKS.map((item) => {
+                const active =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`) ||
+                  (item.href === '/catalogue' && pathname.startsWith('/compounds/'));
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpenPathname(null)}
+                    className={`py-3.5 text-[15px] font-medium tracking-[0.01em] ${
+                      active ? 'opacity-100 underline underline-offset-4' : 'opacity-80'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <div className="pt-4">
+                <Link
+                  href="/access"
+                  onClick={() => setOpenPathname(null)}
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-[2px] px-4 py-3 text-[13px] font-medium tracking-[0.02em] ${theme.cta}`}
+                >
+                  <span>Institutional Access</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </>
+    </header>
   );
 }

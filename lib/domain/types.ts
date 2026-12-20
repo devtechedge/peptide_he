@@ -81,6 +81,8 @@ export interface Compound {
   modifications: string;
   molecularFormula: string;
   molecularWeight: number;
+  molecularWeightSaltForm?: string | null;
+  chemicalFormNote?: string;
   casFreeBase: string;
   casSalt?: string | null;
   pubchemCid: string;
@@ -177,6 +179,7 @@ export interface IntelligenceEntry {
   publishedDate: string;
   jurisdictions: JurisdictionCode[];
   relatedCompounds: string[];
+  eventDate?: string;
   evidenceGrade: 'Primary Regulatory Record' | 'Peer-Reviewed / Conference' | 'Registered Trial Update' | 'Enforcement Advisory';
   summary: string;
   keyTakeaways: string[];
