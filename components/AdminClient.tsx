@@ -1,9 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Download, RotateCcw, ShieldAlert } from 'lucide-react';
+import { Download, Info, RotateCcw, ShieldAlert } from 'lucide-react';
 import { ALLOWED_TRANSITIONS, ELIGIBILITY_STATE_LABELS } from '@/lib/domain/compliance';
 import { EligibilityText } from './ComplianceChip';
+import { PageHero } from './PageHero';
 import type {
   AuditLogEntry,
   EligibilityState,
@@ -233,31 +234,30 @@ export function AdminClient({
   const selectedRow = matrix.find((m) => m.id === selectedId) ?? filteredMatrix[0];
 
   return (
-    <div className="bg-white min-h-screen">
-      <section className="bg-[#06080d] text-white border-b border-[#1b2434] py-16">
-        <div className="mx-auto max-w-[1360px] px-6 md:px-10 space-y-4">
-          <p className="text-xs font-medium tracking-wide text-[#22d3ee]">
-            Governance &amp; Compliance Console
-          </p>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight">
-            Eligibility gates &amp; audit trail.
-          </h1>
-          <p className="text-base text-slate-300 max-w-2xl leading-relaxed">
-            Manage compound × jurisdiction review states, institutional verifications, emergency procurement holds, and the SHA-256 hash-chained audit ledger.
-          </p>
-        </div>
-      </section>
+    <div className="bg-[#faf9f6] min-h-screen text-[#161d27]">
+      <PageHero
+        eyebrow="Authorised Governance Console"
+        title="Eligibility gates & audit trail."
+        description="Restricted server-authenticated console for compound × jurisdiction review states, institutional verifications, emergency procurement holds, and the SHA-256 hash-chained audit ledger."
+      />
 
       <div className="mx-auto max-w-[1360px] px-6 md:px-10 py-14 space-y-10">
+        <div className="bg-[#f2f0eb] border border-[#c8c1b4] p-4 flex items-start gap-3 text-xs text-[#252c36]">
+          <Info className="h-4 w-4 text-[#0e6f75] shrink-0 mt-0.5" />
+          <p className="leading-relaxed">
+            <strong>Demo Persistence Mode:</strong> Compliance state, scrypt administrator hash, and the hash-chained audit log persist to the local file store (<code className="font-mono-data">/data/kallisto-store.json</code>, with in-memory fallback). Production deployment requires an external ACID database, hardware-backed MFA/SSO, and managed secret rotation.
+          </p>
+        </div>
+
         {!isAdmin ? (
-          <div className="max-w-lg border border-[#e1e6ed] bg-[#f8fafc] p-8 space-y-6">
+          <div className="max-w-lg border border-[#ded9cf] bg-white p-8 space-y-6">
             <div className="space-y-2">
-              <h2 className="font-display text-3xl text-[#06080d]">
+              <h2 className="font-display text-3xl font-medium text-[#08101c]">
                 {!session.adminClaimed && !session.envPasscodeConfigured
                   ? 'Initial Administrator Setup'
                   : 'Administrator Sign-In'}
               </h2>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-[#4f5866] leading-relaxed">
                 {!session.adminClaimed && !session.envPasscodeConfigured
                   ? 'No administrator passcode is configured in environment variables yet. Claim the first administrator credential below (stored as a salted scrypt hash). This setup locks automatically once claimed.'
                   : 'Enter your authorised administrator passcode to unlock compliance state transitions, institution approvals, emergency hold controls, and the full audit ledger.'}
@@ -265,7 +265,7 @@ export function AdminClient({
             </div>
 
             {errorMsg && (
-              <div className="border border-rose-300 bg-rose-50 p-3 text-xs text-rose-900">
+              <div className="border border-[#8c2633]/40 bg-[#f9eff0] p-3 text-xs text-[#751d28]">
                 {errorMsg}
               </div>
             )}
@@ -273,7 +273,7 @@ export function AdminClient({
             <form onSubmit={handleAdminAuth} className="space-y-4">
               {!session.adminClaimed && !session.envPasscodeConfigured && (
                 <div className="space-y-1.5">
-                  <label htmlFor="admin-email" className="block text-xs font-medium text-[#06080d]">
+                  <label htmlFor="admin-email" className="block text-xs font-medium text-[#08101c]">
                     Compliance Officer Email
                   </label>
                   <input
@@ -283,13 +283,13 @@ export function AdminClient({
                     value={claimEmail}
                     onChange={(e) => setClaimEmail(e.target.value)}
                     placeholder="compliance@institution.org"
-                    className="w-full h-11 px-3.5 bg-white border border-[#cbd5e1] text-sm focus:outline-none focus:border-[#0ea5b7]"
+                    className="w-full h-11 px-3.5 bg-[#faf9f6] border border-[#c8c1b4] text-sm text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
                   />
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="admin-passcode" className="block text-xs font-medium text-[#06080d]">
+                <label htmlFor="admin-passcode" className="block text-xs font-medium text-[#08101c]">
                   {!session.adminClaimed && !session.envPasscodeConfigured
                     ? 'Choose Administrator Passcode (min 8 chars)'
                     : 'Administrator Passcode'}
@@ -301,14 +301,14 @@ export function AdminClient({
                   minLength={!session.adminClaimed && !session.envPasscodeConfigured ? 8 : 1}
                   value={passcode}
                   onChange={(e) => setPasscode(e.target.value)}
-                  className="w-full h-11 px-3.5 bg-white border border-[#cbd5e1] text-sm focus:outline-none focus:border-[#0ea5b7]"
+                  className="w-full h-11 px-3.5 bg-[#faf9f6] border border-[#c8c1b4] text-sm text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full py-3 bg-[#06080d] text-white text-sm font-medium hover:bg-[#1b2434] disabled:opacity-50 transition-colors"
+                className="w-full py-3 bg-[#08101c] text-[#f5f3ee] text-sm font-medium hover:bg-[#0e6f75] disabled:opacity-50 transition-colors"
               >
                 {busy
                   ? 'Verifying…'
@@ -321,17 +321,17 @@ export function AdminClient({
         ) : (
           <div className="space-y-8">
             {/* Top Emergency Control Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border border-[#e1e6ed] bg-[#f5f7f9] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border border-[#c8c1b4] bg-[#f2f0eb] p-5">
               <div className="space-y-1">
-                <p className="text-xs text-slate-500">
-                  Signed in as <span className="font-medium text-[#06080d]">{session.actorLabel}</span> · Hash chain:{' '}
-                  <span className={chainValid ? 'text-emerald-700 font-medium' : 'text-rose-700 font-medium'}>
+                <p className="text-xs text-[#4f5866]">
+                  Signed in as <span className="font-medium text-[#08101c]">{session.actorLabel}</span> · Hash chain:{' '}
+                  <span className={chainValid ? 'text-[#155e42] font-medium' : 'text-[#8c2633] font-medium'}>
                     {chainValid ? '● Verified Intact' : '✕ Integrity Broken'}
                   </span>
                 </p>
-                <p className="text-sm font-medium text-[#06080d]">
+                <p className="text-sm font-medium text-[#08101c]">
                   Emergency Procurement Switch:{' '}
-                  <span className={globalHold ? 'text-rose-700' : 'text-emerald-700'}>
+                  <span className={globalHold ? 'text-[#8c2633]' : 'text-[#155e42]'}>
                     {globalHold ? 'HOLD ENGAGED' : 'Normal Gate Operations'}
                   </span>
                 </p>
@@ -343,8 +343,8 @@ export function AdminClient({
                   onClick={toggleHold}
                   className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium transition-colors ${
                     globalHold
-                      ? 'bg-emerald-700 text-white hover:bg-emerald-800'
-                      : 'bg-rose-700 text-white hover:bg-rose-800'
+                      ? 'bg-[#155e42] text-white hover:bg-[#0f4a33]'
+                      : 'bg-[#8c2633] text-white hover:bg-[#751d28]'
                   }`}
                 >
                   <ShieldAlert className="h-3.5 w-3.5" />
@@ -354,7 +354,7 @@ export function AdminClient({
                   type="button"
                   disabled={busy}
                   onClick={handleResetDemo}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#cbd5e1] bg-white text-xs font-medium text-[#06080d] hover:border-[#06080d] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 border border-[#c8c1b4] bg-white text-xs font-medium text-[#08101c] hover:border-[#08101c] transition-colors"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset Baseline</span>
@@ -363,18 +363,18 @@ export function AdminClient({
             </div>
 
             {statusMsg && (
-              <div className="border border-emerald-300 bg-emerald-50 p-3.5 text-xs text-emerald-900">
+              <div className="border border-[#155e42]/40 bg-[#eef6f2] p-3.5 text-xs text-[#155e42]">
                 {statusMsg}
               </div>
             )}
             {errorMsg && (
-              <div className="border border-rose-300 bg-rose-50 p-3.5 text-xs text-rose-900">
+              <div className="border border-[#8c2633]/40 bg-[#f9eff0] p-3.5 text-xs text-[#751d28]">
                 {errorMsg}
               </div>
             )}
 
             {/* Tabs */}
-            <div className="flex items-center gap-2 border-b border-[#e1e6ed]">
+            <div className="flex items-center gap-2 border-b border-[#ded9cf] overflow-x-auto">
               {(
                 [
                   { id: 'matrix', label: `Eligibility Matrix (${matrix.length})` },
@@ -388,8 +388,8 @@ export function AdminClient({
                   onClick={() => setTab(t.id)}
                   className={`px-4 py-3 text-xs font-medium border-b-2 transition-colors whitespace-nowrap ${
                     tab === t.id
-                      ? 'border-[#06080d] text-[#06080d]'
-                      : 'border-transparent text-slate-500 hover:text-[#06080d]'
+                      ? 'border-[#0e6f75] text-[#08101c]'
+                      : 'border-transparent text-[#525c6b] hover:text-[#08101c]'
                   }`}
                 >
                   {t.label}
@@ -400,33 +400,33 @@ export function AdminClient({
             {tab === 'matrix' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-7 space-y-4">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {['ALL', 'EU', 'UK', 'US', 'IN'].map((j) => (
                       <button
                         key={j}
                         type="button"
                         onClick={() => setJurFilter(j)}
-                        className={`px-3 py-1.5 text-xs font-medium border ${
+                        className={`px-3 py-1.5 text-xs font-medium border transition-colors ${
                           jurFilter === j
-                            ? 'bg-[#06080d] text-white border-[#06080d]'
-                            : 'bg-white text-slate-700 border-[#cbd5e1]'
+                            ? 'bg-[#08101c] text-[#f5f3ee] border-[#08101c]'
+                            : 'bg-white text-[#252c36] border-[#c8c1b4] hover:border-[#08101c]'
                         }`}
                       >
                         {j}
                       </button>
                     ))}
                   </div>
-                  <div className="max-h-[520px] overflow-y-auto border border-[#e1e6ed] divide-y divide-[#e1e6ed]">
+                  <div className="max-h-[520px] overflow-y-auto border border-[#ded9cf] bg-white divide-y divide-[#ded9cf]">
                     {filteredMatrix.map((row) => (
                       <button
                         key={row.id}
                         type="button"
                         onClick={() => setSelectedId(row.id)}
                         className={`w-full text-left px-4 py-3 flex items-center justify-between gap-4 text-xs transition-colors ${
-                          selectedRow?.id === row.id ? 'bg-[#f1f5f9]' : 'hover:bg-[#f8fafc]'
+                          selectedRow?.id === row.id ? 'bg-[#f2f0eb]' : 'hover:bg-[#faf9f6]'
                         }`}
                       >
-                        <span className="font-mono-data font-medium text-[#06080d]">
+                        <span className="font-mono-data font-medium text-[#08101c]">
                           {row.id}
                         </span>
                         <EligibilityText state={row.state} />
@@ -437,12 +437,12 @@ export function AdminClient({
 
                 <div className="lg:col-span-5">
                   {selectedRow && (
-                    <div className="border border-[#e1e6ed] p-6 space-y-5 bg-[#f8fafc]">
+                    <div className="border border-[#ded9cf] p-6 space-y-5 bg-white">
                       <div>
-                        <p className="font-mono-data text-xs text-slate-500">
+                        <p className="font-mono-data text-xs text-[#525c6b]">
                           Selected Gate
                         </p>
-                        <h3 className="font-display text-3xl text-[#06080d] mt-1">
+                        <h3 className="font-display text-3xl font-medium text-[#08101c] mt-1">
                           {selectedRow.id}
                         </h3>
                         <div className="mt-2">
@@ -451,19 +451,19 @@ export function AdminClient({
                       </div>
 
                       <div className="space-y-1.5 text-xs">
-                        <p className="font-medium text-[#06080d]">Documented Legal Basis</p>
-                        <p className="text-slate-600">{selectedRow.legalBasis}</p>
+                        <p className="font-medium text-[#08101c]">Documented Legal Basis</p>
+                        <p className="text-[#4f5866]">{selectedRow.legalBasis}</p>
                       </div>
 
                       <div className="space-y-1.5 text-xs">
-                        <p className="font-medium text-[#06080d]">Required Licences</p>
-                        <p className="text-slate-600">
+                        <p className="font-medium text-[#08101c]">Required Licences</p>
+                        <p className="text-[#4f5866]">
                           {selectedRow.requiredLicences.join(' · ')}
                         </p>
                       </div>
 
                       <div className="space-y-1.5">
-                        <label htmlFor="reviewer-note" className="block text-xs font-medium text-[#06080d]">
+                        <label htmlFor="reviewer-note" className="block text-xs font-medium text-[#08101c]">
                           Reviewer Decision Note
                         </label>
                         <textarea
@@ -471,12 +471,12 @@ export function AdminClient({
                           rows={2}
                           value={reviewerNote}
                           onChange={(e) => setReviewerNote(e.target.value)}
-                          className="w-full p-2.5 bg-white border border-[#cbd5e1] text-xs focus:outline-none focus:border-[#0ea5b7]"
+                          className="w-full p-2.5 bg-[#faf9f6] border border-[#c8c1b4] text-xs text-[#08101c] focus:outline-none focus:border-[#0e6f75]"
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <p className="text-xs font-medium text-[#06080d]">
+                        <p className="text-xs font-medium text-[#08101c]">
                           Permitted State Transitions
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -486,7 +486,7 @@ export function AdminClient({
                               type="button"
                               disabled={busy}
                               onClick={() => handleTransition(selectedRow.id, next)}
-                              className="px-3 py-2 text-xs font-medium bg-[#06080d] text-white hover:bg-[#0ea5b7] transition-colors disabled:opacity-50"
+                              className="px-3 py-2 text-xs font-medium bg-[#08101c] text-[#f5f3ee] hover:bg-[#0e6f75] transition-colors disabled:opacity-50"
                             >
                               Move → {ELIGIBILITY_STATE_LABELS[next]}
                             </button>
@@ -500,19 +500,19 @@ export function AdminClient({
             )}
 
             {tab === 'institutions' && (
-              <div className="divide-y divide-[#e1e6ed] border border-[#e1e6ed]">
+              <div className="divide-y divide-[#ded9cf] border border-[#ded9cf] bg-white">
                 {institutions.map((inst) => (
                   <div
                     key={inst.id}
                     className="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs"
                   >
                     <div className="space-y-1">
-                      <p className="text-sm font-medium text-[#06080d]">{inst.name}</p>
-                      <p className="text-slate-600">
+                      <p className="text-sm font-medium text-[#08101c]">{inst.name}</p>
+                      <p className="text-[#4f5866]">
                         {inst.type} · {inst.jurisdiction} · {inst.registrationId} ·{' '}
-                        <span className="font-mono-data text-[#06080d]">{inst.status}</span>
+                        <span className="font-mono-data text-[#08101c]">{inst.status}</span>
                       </p>
-                      <p className="text-slate-500">Licence: {inst.licenceReference}</p>
+                      <p className="text-[#525c6b]">Licence: {inst.licenceReference}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {(['verified', 'suspended', 'rejected'] as const).map((s) => (
@@ -521,7 +521,7 @@ export function AdminClient({
                           type="button"
                           disabled={busy || inst.status === s}
                           onClick={() => handleInstitutionReview(inst.id, s)}
-                          className="px-3 py-1.5 border border-[#cbd5e1] bg-white font-medium text-[#06080d] hover:bg-[#06080d] hover:text-white disabled:opacity-40 transition-colors"
+                          className="px-3 py-1.5 border border-[#c8c1b4] bg-[#faf9f6] font-medium text-[#08101c] hover:bg-[#08101c] hover:text-[#f5f3ee] disabled:opacity-40 transition-colors"
                         >
                           Mark {s}
                         </button>
@@ -538,25 +538,25 @@ export function AdminClient({
                   <button
                     type="button"
                     onClick={exportAuditJson}
-                    className="inline-flex items-center gap-2 px-4 py-2 border border-[#06080d] text-xs font-medium text-[#06080d] hover:bg-[#06080d] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2 border border-[#08101c] bg-white text-xs font-medium text-[#08101c] hover:bg-[#08101c] hover:text-[#f5f3ee] transition-colors"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download Audit JSON</span>
                   </button>
                 </div>
-                <div className="divide-y divide-[#e1e6ed] border border-[#e1e6ed]">
+                <div className="divide-y divide-[#ded9cf] border border-[#ded9cf] bg-white">
                   {auditLog.map((entry) => (
                     <div key={entry.id} className="p-4 space-y-1 text-xs">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="font-mono-data font-semibold text-[#06080d]">
+                        <span className="font-mono-data font-semibold text-[#08101c]">
                           {entry.action}
                         </span>
-                        <span className="font-mono-data text-slate-500">
+                        <span className="font-mono-data text-[#525c6b]">
                           {entry.timestamp}
                         </span>
                       </div>
-                      <p className="text-slate-700">{entry.summary}</p>
-                      <p className="font-mono-data text-[11px] text-slate-500 truncate">
+                      <p className="text-[#252c36]">{entry.summary}</p>
+                      <p className="font-mono-data text-[11px] text-[#525c6b] truncate">
                         Actor: {entry.actor} ({entry.actorRole}) · Hash: {entry.hash.slice(0, 20)}…
                       </p>
                     </div>

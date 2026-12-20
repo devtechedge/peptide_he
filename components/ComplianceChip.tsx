@@ -3,14 +3,14 @@
 import type { EligibilityState } from '@/lib/domain/types';
 
 const LABEL_MAP: Record<EligibilityState, { text: string; glyph: string; tone: string }> = {
-  discovery: { text: 'Discovery — Unavailable', glyph: '○', tone: 'text-slate-600' },
-  legal_review: { text: 'Legal Review — Unavailable', glyph: '◐', tone: 'text-amber-700' },
-  document_review: { text: 'Document Review — Unavailable', glyph: '◑', tone: 'text-sky-700' },
-  jurisdiction_approval: { text: 'Final Approval Pending', glyph: '◕', tone: 'text-[#0e7490]' },
-  active: { text: 'Active — Eligible', glyph: '●', tone: 'text-emerald-700' },
-  suspended: { text: 'Suspended — Blocked', glyph: '■', tone: 'text-rose-700' },
-  rejected: { text: 'Rejected — Blocked', glyph: '✕', tone: 'text-rose-800' },
-  expired: { text: 'Expired — Blocked', glyph: '△', tone: 'text-amber-800' },
+  discovery: { text: 'Discovery — Unavailable', glyph: '○', tone: 'text-[#4f5866]' },
+  legal_review: { text: 'Legal Review — Unavailable', glyph: '◐', tone: 'text-[#8a560f]' },
+  document_review: { text: 'Document Review — Unavailable', glyph: '◑', tone: 'text-[#1e4b73]' },
+  jurisdiction_approval: { text: 'Final Approval Pending', glyph: '◕', tone: 'text-[#0e6f75]' },
+  active: { text: 'Active — Eligible', glyph: '●', tone: 'text-[#155e42]' },
+  suspended: { text: 'Suspended — Blocked', glyph: '■', tone: 'text-[#8c2633]' },
+  rejected: { text: 'Rejected — Blocked', glyph: '✕', tone: 'text-[#751d28]' },
+  expired: { text: 'Expired — Blocked', glyph: '△', tone: 'text-[#8a560f]' },
 };
 
 export function EligibilityText({
@@ -22,14 +22,14 @@ export function EligibilityText({
 }) {
   const info = LABEL_MAP[state];
   const darkTone: Record<EligibilityState, string> = {
-    discovery: 'text-slate-300',
-    legal_review: 'text-amber-300',
-    document_review: 'text-sky-300',
-    jurisdiction_approval: 'text-cyan-300',
-    active: 'text-emerald-300',
-    suspended: 'text-rose-300',
-    rejected: 'text-rose-300',
-    expired: 'text-amber-300',
+    discovery: 'text-[#b7c2d0]',
+    legal_review: 'text-[#f0c070]',
+    document_review: 'text-[#90c3f0]',
+    jurisdiction_approval: 'text-[#4ec3c7]',
+    active: 'text-[#7fd4ab]',
+    suspended: 'text-[#f09aa5]',
+    rejected: 'text-[#f09aa5]',
+    expired: 'text-[#f0c070]',
   };
 
   return (

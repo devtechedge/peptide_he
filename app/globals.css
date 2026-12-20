@@ -5,21 +5,31 @@
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-mono: var(--font-ibm-mono), ui-monospace, monospace;
 
-  --color-obsidian: #06080d;
-  --color-obsidian-surface: #0b1019;
-  --color-obsidian-border: #1b2434;
-  --color-porcelain: #f5f7f9;
-  --color-mineral: #ffffff;
-  --color-mineral-border: #e1e6ed;
-  --color-graphite: #1b2330;
-  --color-teal-accent: #0ea5b7;
-  --color-cyan-signal: #22d3ee;
+  /* Brand Palette: Warm Mineral White, Soft Ivory, Midnight Ink, Petrol Teal */
+  --color-ink: #08101c;
+  --color-midnight: #0e1a2b;
+  --color-midnight-border: #1e3047;
+  --color-mineral: #faf9f6;
+  --color-ivory: #f2f0eb;
+  --color-stone-border: #ded9cf;
+  --color-stone-strong: #c8c1b4;
+  --color-graphite: #252c36;
+  --color-slate-body: #47505c;
+  --color-teal: #0e6f75;
+  --color-teal-dark: #095257;
+  --color-cyan-mist: #4ec3c7;
+
+  /* Semantic Compliance Tokens */
+  --color-status-verified: #155e42;
+  --color-status-pending: #8a560f;
+  --color-status-review: #1e4b73;
+  --color-status-blocked: #8c2633;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #06080d;
-  color: #111827;
+  background-color: #08101c;
+  color: #161d27;
 }
 
 body {
@@ -27,10 +37,12 @@ body {
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  background-color: #faf9f6;
 }
 
 .font-display {
   font-family: var(--font-cormorant), Georgia, serif;
+  letter-spacing: -0.015em;
 }
 
 .font-mono-data {
@@ -40,6 +52,12 @@ body {
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Smooth focus visibility for WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid #0e6f75;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

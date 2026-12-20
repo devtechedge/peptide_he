@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col bg-[#06080d] text-slate-900 antialiased"
+        className="min-h-screen flex flex-col bg-[#08101c] text-[#161d27] antialiased"
       >
         <MotionProvider>
           <SiteHeader />

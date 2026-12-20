@@ -164,7 +164,7 @@ export const COMPOUNDS: Compound[] = [
     casSalt: null,
     pubchemCid: '62707662',
     uniprotId: 'P62328 (fragment 17–23)',
-    wadaClass: 'Class S2 — Peptide Hormones, Growth Factors & Mimetics',
+    wadaClass: 'Class S2.3 — Growth Factors & Growth Factor Modulators',
     wadaStatus: 'Prohibited at all times (in- and out-of-competition)',
     uspMonograph: 'Not established',
     distinctIdentityNote:
@@ -260,10 +260,10 @@ export const COMPOUNDS: Compound[] = [
       {
         id: 'tb500-ref-3',
         source: 'WADA',
-        title: '2026 Prohibited List — Section S2 Peptide Hormones & Growth Factors',
+        title: '2026 Prohibited List — Section S2.3 Growth Factors (Thymosin-β4 & TB-500)',
         year: 2026,
         url: 'https://www.wada-ama.org/en/prohibited-list',
-        identifier: 'WADA-2026-S2',
+        identifier: 'WADA-2026-S2.3',
       },
     ],
     visualMotif: 'beta_loop',
@@ -289,7 +289,7 @@ export const COMPOUNDS: Compound[] = [
     casSalt: null,
     pubchemCid: '16132341',
     uniprotId: 'P62328',
-    wadaClass: 'Class S2 — Peptide Hormones, Growth Factors & Mimetics',
+    wadaClass: 'Class S2.3 — Growth Factors & Growth Factor Modulators',
     wadaStatus: 'Prohibited at all times (in- and out-of-competition)',
     uspMonograph: 'Not established',
     distinctIdentityNote:

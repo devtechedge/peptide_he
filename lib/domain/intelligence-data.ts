@@ -112,7 +112,7 @@ export const INTELLIGENCE_ENTRIES: IntelligenceEntry[] = [
     relatedCompounds: ['bpc-157', 'tb-500', 'thymosin-beta-4', 'cjc-1295', 'ipamorelin', 'aod-9604', 'tesamorelin', 'mots-c', 'semax', 'selank'],
     evidenceGrade: 'Primary Regulatory Record',
     summary:
-      'Effective January 1, 2026, WADA explicitly prohibits TB-500/Thymosin β4, CJC-1295, Ipamorelin, Tesamorelin, and AOD-9604 under Section S2 (Peptide Hormones, Growth Factors & Mimetics) and continues classifying unapproved substances including BPC-157 under Section S0 at all times.',
+      'Effective January 1, 2026, WADA explicitly prohibits Thymosin-β4 and its derivatives (e.g., TB-500) under Section S2.3 (Growth Factors & Growth Factor Modulators), CJC-1295, Ipamorelin, Tesamorelin, and AOD-9604 under Section S2.2, and continues classifying unapproved substances including BPC-157 under Section S0 (Non-Approved Substances) at all times.',
     keyTakeaways: [
       'Absence of explicit naming (e.g., Semax, Selank) does not clear a substance if it lacks human drug approval (S0 catch-all).',
       'Kallisto Molecular does not supply sport or human-consumption channels.',

@@ -105,7 +105,7 @@ function buildBackbonePoints(
 
 export function MolecularScene({
   motif = 'helix',
-  accentHex = '#22d3ee',
+  accentHex = '#4ec3c7',
   residueCount = 24,
   className = '',
   interactive = true,
@@ -153,15 +153,15 @@ export function MolecularScene({
       container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x06080d, 0.055);
+      scene.fog = new THREE.FogExp2(0x08101c, 0.048);
 
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = envTex;
       pmrem.dispose();
 
-      const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 80);
-      camera.position.set(0, 0.3, 10.2);
+      const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 80);
+      camera.position.set(0, 0.35, 10.6);
 
       // Studio lighting rig: warm key + cool hemisphere fill + cyan rim
       const hemi = new THREE.HemisphereLight(0xaadfff, 0x0b1220, 0.9);
@@ -183,14 +183,14 @@ export function MolecularScene({
       const closed = motif === 'cyclic_ring';
       const curve = new THREE.CatmullRomCurve3(points, closed, 'catmullrom', 0.5);
 
-      // Primary backbone ribbon tube
+      // Primary backbone ribbon tube — satin quartz-platinum
       const tubeGeo = new THREE.TubeGeometry(curve, 110, 0.095, 16, closed);
       const tubeMat = new THREE.MeshPhysicalMaterial({
-        color: 0xdbeafe,
-        metalness: 0.72,
-        roughness: 0.22,
-        clearcoat: 0.85,
-        clearcoatRoughness: 0.15,
+        color: 0xe9e6df,
+        metalness: 0.62,
+        roughness: 0.24,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.14,
       });
       group.add(new THREE.Mesh(tubeGeo, tubeMat));
 
@@ -208,9 +208,9 @@ export function MolecularScene({
       const wireMat = new THREE.MeshStandardMaterial({
         color: rimColor,
         emissive: rimColor,
-        emissiveIntensity: 0.35,
-        metalness: 0.4,
-        roughness: 0.35,
+        emissiveIntensity: 0.26,
+        metalness: 0.35,
+        roughness: 0.3,
       });
       group.add(new THREE.Mesh(wireGeo, wireMat));
 
@@ -458,7 +458,7 @@ export function MolecularScene({
   if (fallbackMode) {
     return (
       <div
-        className={`relative flex items-center justify-center bg-[#06080d] ${className}`}
+        className={`relative flex items-center justify-center bg-[#08101c] overflow-hidden ${className}`}
         role="img"
         aria-label={label}
         data-testid="molecular-scene-fallback"
