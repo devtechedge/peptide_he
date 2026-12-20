@@ -1,0 +1,1292 @@
+{
+  "version": 1,
+  "globalEmergencyHold": false,
+  "adminPasscodeHash": null,
+  "adminEmail": null,
+  "eligibilityMatrix": [
+    {
+      "id": "bpc-157:US",
+      "compoundSlug": "bpc-157",
+      "jurisdiction": "US",
+      "state": "legal_review",
+      "legalBasis": "FDA IND for human study; licensed institutional chemical R&D only under strict non-clinical framing",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "bpc-157:IN",
+      "compoundSlug": "bpc-157",
+      "jurisdiction": "IN",
+      "state": "legal_review",
+      "legalBasis": "Form 11 Test Licence via SUGAM portal (+ DSIR recognition for academic labs)",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "bpc-157:UK",
+      "compoundSlug": "bpc-157",
+      "jurisdiction": "UK",
+      "state": "legal_review",
+      "legalBasis": "Verified B2B laboratory reagent documentation; no medicinal presentation permitted",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "bpc-157:EU",
+      "compoundSlug": "bpc-157",
+      "jurisdiction": "EU",
+      "state": "document_review",
+      "legalBasis": "SDS, CLP hazard labelling, verified institutional lab consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tb-500:US",
+      "compoundSlug": "tb-500",
+      "jurisdiction": "US",
+      "state": "legal_review",
+      "legalBasis": "FDA IND or documented non-clinical laboratory reagent procurement",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tb-500:IN",
+      "compoundSlug": "tb-500",
+      "jurisdiction": "IN",
+      "state": "legal_review",
+      "legalBasis": "Form 11 Test Licence (SUGAM) specifying exact sequence Ac-LKKTETQ",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tb-500:UK",
+      "compoundSlug": "tb-500",
+      "jurisdiction": "UK",
+      "state": "legal_review",
+      "legalBasis": "Institutional B2B analytical reagent verification",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tb-500:EU",
+      "compoundSlug": "tb-500",
+      "jurisdiction": "EU",
+      "state": "document_review",
+      "legalBasis": "SDS, CoA confirming heptapeptide identity, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "thymosin-beta-4:US",
+      "compoundSlug": "thymosin-beta-4",
+      "jurisdiction": "US",
+      "state": "legal_review",
+      "legalBasis": "FDA IND or documented non-clinical institutional analytical reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "thymosin-beta-4:IN",
+      "compoundSlug": "thymosin-beta-4",
+      "jurisdiction": "IN",
+      "state": "legal_review",
+      "legalBasis": "Form 11 Test Licence (SUGAM) or CT-04 for clinical trial import",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "thymosin-beta-4:UK",
+      "compoundSlug": "thymosin-beta-4",
+      "jurisdiction": "UK",
+      "state": "legal_review",
+      "legalBasis": "CTA for clinical research or verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "thymosin-beta-4:EU",
+      "compoundSlug": "thymosin-beta-4",
+      "jurisdiction": "EU",
+      "state": "document_review",
+      "legalBasis": "CTIS trial authorisation or REACH/CLP laboratory reagent compliance",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "retatrutide:US",
+      "compoundSlug": "retatrutide",
+      "jurisdiction": "US",
+      "state": "legal_review",
+      "legalBasis": "Eli Lilly IND clinical protocol or restricted patent/analytical reference licensing",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "retatrutide:IN",
+      "compoundSlug": "retatrutide",
+      "jurisdiction": "IN",
+      "state": "legal_review",
+      "legalBasis": "CDSCO CT-04 / Form 11 Test Licence for authorised analytical testing",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "retatrutide:UK",
+      "compoundSlug": "retatrutide",
+      "jurisdiction": "UK",
+      "state": "legal_review",
+      "legalBasis": "Authorised clinical trial only; illicit supply actively targeted",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "retatrutide:EU",
+      "compoundSlug": "retatrutide",
+      "jurisdiction": "EU",
+      "state": "legal_review",
+      "legalBasis": "EU CTIS clinical trial authorisation",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cagrilintide:US",
+      "compoundSlug": "cagrilintide",
+      "jurisdiction": "US",
+      "state": "legal_review",
+      "legalBasis": "FDA IND / authorised regulatory access only",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cagrilintide:IN",
+      "compoundSlug": "cagrilintide",
+      "jurisdiction": "IN",
+      "state": "legal_review",
+      "legalBasis": "CDSCO Form 11 / CT-04 approval",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cagrilintide:UK",
+      "compoundSlug": "cagrilintide",
+      "jurisdiction": "UK",
+      "state": "legal_review",
+      "legalBasis": "Authorised clinical trial or reference standard licensing",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cagrilintide:EU",
+      "compoundSlug": "cagrilintide",
+      "jurisdiction": "EU",
+      "state": "legal_review",
+      "legalBasis": "CTIS authorisation",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tesamorelin:US",
+      "compoundSlug": "tesamorelin",
+      "jurisdiction": "US",
+      "state": "suspended",
+      "legalBasis": "Valid US prescription / DEA-independent licensed pharmaceutical distribution channel",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tesamorelin:IN",
+      "compoundSlug": "tesamorelin",
+      "jurisdiction": "IN",
+      "state": "suspended",
+      "legalBasis": "CDSCO import permit / Form 11 analytical licence only",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tesamorelin:UK",
+      "compoundSlug": "tesamorelin",
+      "jurisdiction": "UK",
+      "state": "suspended",
+      "legalBasis": "MHRA Specials / licensed import pathway only",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "tesamorelin:EU",
+      "compoundSlug": "tesamorelin",
+      "jurisdiction": "EU",
+      "state": "suspended",
+      "legalBasis": "National named-patient or authorised clinical access only",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "pt-141:US",
+      "compoundSlug": "pt-141",
+      "jurisdiction": "US",
+      "state": "suspended",
+      "legalBasis": "Licensed pharmaceutical supply chain only",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "pt-141:IN",
+      "compoundSlug": "pt-141",
+      "jurisdiction": "IN",
+      "state": "suspended",
+      "legalBasis": "Form 11 Test Licence for analytical reference only",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "pt-141:UK",
+      "compoundSlug": "pt-141",
+      "jurisdiction": "UK",
+      "state": "suspended",
+      "legalBasis": "Specials / institutional reference standard only",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "pt-141:EU",
+      "compoundSlug": "pt-141",
+      "jurisdiction": "EU",
+      "state": "suspended",
+      "legalBasis": "National regulatory approval or compliant lab reference",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Segregated approved prescription medicinal product — excluded from general RUO procurement.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "kpv:US",
+      "compoundSlug": "kpv",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical laboratory reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "kpv:IN",
+      "compoundSlug": "kpv",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence for R&D import",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "kpv:UK",
+      "compoundSlug": "kpv",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical/cosmetic R&D documentation",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "kpv:EU",
+      "compoundSlug": "kpv",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ghk-cu:US",
+      "compoundSlug": "ghk-cu",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "MoCRA cosmetic compliance for topical; IND for drug claims",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ghk-cu:IN",
+      "compoundSlug": "ghk-cu",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Cosmetics Rules 2020 for topical or Form 11 for analytical R&D",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ghk-cu:UK",
+      "compoundSlug": "ghk-cu",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "UK Cosmetic Product Safety Report for topical applications",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ghk-cu:EU",
+      "compoundSlug": "ghk-cu",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "EU 1223/2009 cosmetic dossier or lab SDS",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "mots-c:US",
+      "compoundSlug": "mots-c",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical institutional reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "mots-c:IN",
+      "compoundSlug": "mots-c",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence (SUGAM)",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "mots-c:UK",
+      "compoundSlug": "mots-c",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "mots-c:EU",
+      "compoundSlug": "mots-c",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "epitalon:US",
+      "compoundSlug": "epitalon",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "epitalon:IN",
+      "compoundSlug": "epitalon",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "epitalon:UK",
+      "compoundSlug": "epitalon",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "epitalon:EU",
+      "compoundSlug": "epitalon",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "semax:US",
+      "compoundSlug": "semax",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical laboratory reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "semax:IN",
+      "compoundSlug": "semax",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "semax:UK",
+      "compoundSlug": "semax",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "semax:EU",
+      "compoundSlug": "semax",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "selank:US",
+      "compoundSlug": "selank",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical laboratory reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "selank:IN",
+      "compoundSlug": "selank",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "selank:UK",
+      "compoundSlug": "selank",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "selank:EU",
+      "compoundSlug": "selank",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cjc-1295:US",
+      "compoundSlug": "cjc-1295",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical laboratory reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cjc-1295:IN",
+      "compoundSlug": "cjc-1295",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cjc-1295:UK",
+      "compoundSlug": "cjc-1295",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "cjc-1295:EU",
+      "compoundSlug": "cjc-1295",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA clarifying DAC vs non-DAC, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ipamorelin:US",
+      "compoundSlug": "ipamorelin",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical laboratory reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ipamorelin:IN",
+      "compoundSlug": "ipamorelin",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ipamorelin:UK",
+      "compoundSlug": "ipamorelin",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "ipamorelin:EU",
+      "compoundSlug": "ipamorelin",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "aod-9604:US",
+      "compoundSlug": "aod-9604",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "aod-9604:IN",
+      "compoundSlug": "aod-9604",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "aod-9604:UK",
+      "compoundSlug": "aod-9604",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "aod-9604:EU",
+      "compoundSlug": "aod-9604",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA confirming Cys7–Cys14 disulfide, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "dsip:US",
+      "compoundSlug": "dsip",
+      "jurisdiction": "US",
+      "state": "discovery",
+      "legalBasis": "FDA IND or documented non-clinical biochemical reagent",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "dsip:IN",
+      "compoundSlug": "dsip",
+      "jurisdiction": "IN",
+      "state": "discovery",
+      "legalBasis": "Form 11 Test Licence",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "dsip:UK",
+      "compoundSlug": "dsip",
+      "jurisdiction": "UK",
+      "state": "discovery",
+      "legalBasis": "Verified B2B analytical reagent",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "dsip:EU",
+      "compoundSlug": "dsip",
+      "jurisdiction": "EU",
+      "state": "discovery",
+      "legalBasis": "SDS, CoA, institutional consignee",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "survodutide:US",
+      "compoundSlug": "survodutide",
+      "jurisdiction": "US",
+      "state": "legal_review",
+      "legalBasis": "Authorised IND protocol",
+      "requiredLicences": [
+        "Institutional R&D Entity Verification",
+        "Non-Clinical Use Undertaking"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "survodutide:IN",
+      "compoundSlug": "survodutide",
+      "jurisdiction": "IN",
+      "state": "legal_review",
+      "legalBasis": "CT-04 / Form 11",
+      "requiredLicences": [
+        "CDSCO Form 11 Test Licence",
+        "DSIR Certificate (Academic)"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "survodutide:UK",
+      "compoundSlug": "survodutide",
+      "jurisdiction": "UK",
+      "state": "legal_review",
+      "legalBasis": "CTA authorisation",
+      "requiredLicences": [
+        "Verified B2B Lab Consignee",
+        "SDS & HMR 2012 Declaration"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "id": "survodutide:EU",
+      "compoundSlug": "survodutide",
+      "jurisdiction": "EU",
+      "state": "legal_review",
+      "legalBasis": "CTIS trial authorisation",
+      "requiredLicences": [
+        "EU REACH/CLP Safety Documentation",
+        "Verified Lab EORI"
+      ],
+      "reviewerNote": "Pending formal legal and compliance reviewer approval. Unavailable for procurement by default.",
+      "approvedBy": null,
+      "approvedAt": null,
+      "expiresAt": null,
+      "updatedAt": "2026-12-20T04:00:00.000Z"
+    }
+  ],
+  "institutions": [
+    {
+      "id": "inst-demo-helvetica",
+      "name": "Helvetica Peptide Analytics Lab (Synthetic Demo)",
+      "type": "Analytical Contract Lab",
+      "jurisdiction": "EU",
+      "registrationId": "DEMO-CHE-402.881.201",
+      "licenceReference": "DEMO-REACH-LAB-2026-09",
+      "contactEmail": "procurement@helvetica-demo.invalid",
+      "status": "verified",
+      "submittedDocuments": [
+        "Institutional Registry Extract (Demo)",
+        "ISO/IEC 17025 Scope Summary (Demo)",
+        "Non-Clinical Undertaking (Demo)"
+      ],
+      "reviewerNotes": "Synthetic demonstration institution pre-verified for evaluating procurement & RBAC workflows.",
+      "createdAt": "2026-10-01T08:00:00.000Z",
+      "updatedAt": "2026-10-14T11:20:00.000Z",
+      "isSyntheticDemo": true
+    },
+    {
+      "id": "inst-demo-deccan",
+      "name": "Deccan Molecular Research Institute (Synthetic Demo)",
+      "type": "Academic University",
+      "jurisdiction": "IN",
+      "registrationId": "DEMO-DSIR-IN-2026-114",
+      "licenceReference": "DEMO-CDSCO-F11-PENDING",
+      "contactEmail": "labops@deccan-demo.invalid",
+      "status": "pending_review",
+      "submittedDocuments": [
+        "DSIR Recognition Copy (Demo)",
+        "Form 11 Draft Filing (Demo)"
+      ],
+      "reviewerNotes": "Awaiting compliance reviewer verification of Form 11 Test Licence issuance.",
+      "createdAt": "2026-12-08T09:15:00.000Z",
+      "updatedAt": "2026-12-08T09:15:00.000Z",
+      "isSyntheticDemo": true
+    }
+  ],
+  "rfqs": [
+    {
+      "id": "rfq-demo-001",
+      "referenceCode": "RFQ-DEMO-2026-0041",
+      "institutionId": "inst-demo-helvetica",
+      "institutionName": "Helvetica Peptide Analytics Lab (Synthetic Demo)",
+      "jurisdiction": "EU",
+      "status": "blocked_compliance",
+      "items": [
+        {
+          "compoundSlug": "bpc-157",
+          "jurisdiction": "EU",
+          "quantityMg": 50,
+          "intendedUseStatement": "LC-QTOF reference retention calibration (non-clinical in-vitro only)",
+          "eligibilityCheckAtAdd": "document_review"
+        }
+      ],
+      "quotationAmountUsd": null,
+      "complianceSnapshot": "Blocked by default-deny compliance gate: bpc-157:EU is in document_review state pending authorised approval.",
+      "createdAt": "2026-12-12T10:30:00.000Z",
+      "updatedAt": "2026-12-12T10:30:00.000Z",
+      "isSyntheticDemo": true
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "po-demo-001",
+      "poNumber": "PO-DEMO-2026-0007",
+      "rfqId": "rfq-demo-archive",
+      "institutionId": "inst-demo-helvetica",
+      "institutionName": "Helvetica Peptide Analytics Lab (Synthetic Demo)",
+      "compoundSlug": "ghk-cu",
+      "lotNumber": "DEMO-KM009-REF",
+      "jurisdiction": "EU",
+      "quantityMg": 250,
+      "totalUsd": 680,
+      "shipmentStatus": "documentation_hold",
+      "milestones": [
+        {
+          "label": "Compliance Gate Verified",
+          "date": "2026-12-01",
+          "completed": true,
+          "note": "Synthetic demo historical reference record"
+        },
+        {
+          "label": "COA & SDS Packet Issued",
+          "date": "2026-12-03",
+          "completed": true,
+          "note": "SHA-256 packet archived in Provenance Centre"
+        },
+        {
+          "label": "Cold-Chain Dispatch (2–8 °C)",
+          "date": "Pending",
+          "completed": false,
+          "note": "Awaiting customs confirmation"
+        },
+        {
+          "label": "Institutional Receiving",
+          "date": "Pending",
+          "completed": false,
+          "note": "Signature required from verified lab officer"
+        }
+      ],
+      "createdAt": "2026-12-01T14:00:00.000Z",
+      "isSyntheticDemo": true
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "aud-0001",
+      "timestamp": "2026-12-01T09:00:00.000Z",
+      "actor": "System Genesis",
+      "actorRole": "platform_admin",
+      "action": "REGISTRY_INITIALIZED",
+      "entityType": "system",
+      "entityId": "kallisto-core",
+      "summary": "Initialized 72 compound × jurisdiction compliance records in default-unavailable posture.",
+      "prevHash": "GENESIS",
+      "hash": "670dc97e964afb8fa775a07440180b851a367e9b319de8ddcf4a8b4b9b6b6a64"
+    },
+    {
+      "id": "aud-0002",
+      "timestamp": "2026-12-12T10:30:00.000Z",
+      "actor": "Compliance Gate",
+      "actorRole": "compliance_reviewer",
+      "action": "RFQ_BLOCKED_DEFAULT_DENY",
+      "entityType": "rfq",
+      "entityId": "rfq-demo-001",
+      "summary": "Blocked synthetic demo RFQ-DEMO-2026-0041 (bpc-157:EU) because jurisdiction state is document_review.",
+      "prevHash": "670dc97e964afb8fa775a07440180b851a367e9b319de8ddcf4a8b4b9b6b6a64",
+      "hash": "a8e6eff5b6708e70b1b4de31f63b676ca4e5223834929ea50b43e5478eaeabf0"
+    }
+  ]
+}
