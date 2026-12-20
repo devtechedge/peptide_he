@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { MolecularScene } from './MolecularScene';
@@ -21,11 +22,14 @@ export function HomeShowcase({
     <div className="w-full">
       {/* 1. Cinematic Full-Screen Obsidian Hero */}
       <section className="relative bg-[#06080d] text-white overflow-hidden border-b border-[#1b2434]">
-        <img
+        <Image
           src="/images/hero-molecular-backdrop.jpg"
           alt="Optical microfluidic quartz prism illuminated by teal light in a laboratory"
+          fill
+          priority
+          sizes="100vw"
           referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
+          className="pointer-events-none object-cover opacity-35"
         />
         <div
           aria-hidden="true"
@@ -160,11 +164,13 @@ export function HomeShowcase({
             </div>
 
             <div className="lg:col-span-6 relative min-h-[280px] overflow-hidden bg-[#f5f7f9] border border-[#e1e6ed]">
-              <img
+              <Image
                 src="/images/analytical-reference-vials.jpg"
                 alt="Three unlabelled borosilicate glass analytical reference vials on mineral porcelain"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="object-cover"
               />
             </div>
           </div>
@@ -221,11 +227,13 @@ export function HomeShowcase({
         <div className="mx-auto max-w-[1360px] px-6 md:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
             <div className="lg:col-span-7 relative min-h-[300px] overflow-hidden border border-[#1b2434] bg-[#06080d]">
-              <img
+              <Image
                 src="/images/lcms-laboratory-suite.jpg"
                 alt="Minimalist analytical LC-MS cleanroom instrumentation suite"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="object-cover"
               />
             </div>
 
@@ -363,11 +371,13 @@ export function HomeShowcase({
             </div>
 
             <div className="lg:col-span-7 relative min-h-[280px] overflow-hidden border border-[#e1e6ed] bg-[#f5f7f9]">
-              <img
+              <Image
                 src="/images/synthesis-cleanroom-interior.jpg"
                 alt="Architectural solid-phase peptide synthesis laboratory interior"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
+                className="object-cover"
               />
             </div>
           </div>

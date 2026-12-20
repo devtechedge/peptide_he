@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Hexagon, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 
@@ -33,9 +33,15 @@ export function SiteHeader() {
           {/* Zone 1: Single-element brand wordmark */}
           <Link
             href="/"
-            className="font-display text-2xl font-semibold tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0ea5b7]"
+            className="inline-flex items-center gap-2.5 font-display text-2xl font-semibold tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0ea5b7]"
           >
-            Kallisto Molecular
+            <Hexagon
+              aria-hidden="true"
+              className={`h-5 w-5 stroke-[1.5] ${
+                isDarkHero ? 'text-[#22d3ee]' : 'text-[#0ea5b7]'
+              }`}
+            />
+            <span>Kallisto Molecular</span>
           </Link>
 
           {/* Zone 2: 5 concise single-line navigation links */}
@@ -91,7 +97,7 @@ export function SiteHeader() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
-              className="md:hidden inline-flex h-11 w-11 items-center justify-center border border-current/15 transition-colors"
+              className="md:hidden inline-flex h-12 w-12 items-center justify-center border border-current/15 transition-colors"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

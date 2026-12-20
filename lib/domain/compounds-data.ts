@@ -37,7 +37,7 @@ export const COMPOUNDS: Compound[] = [
     preclinicalEvidence:
       'Extensive published rodent literature examining gastric ulceration, tendon-to-bone healing, and ischaemic injury models. Majority of primary preclinical publications originate from a concentrated group of academic laboratories; independent multicentre replication remains limited.',
     humanClinicalEvidence:
-      'No completed, adequately powered randomized controlled Phase 2 or Phase 3 human clinical trials with regulatory endpoints exist as of December 2026. Small exploratory or retrospective reports are insufficient to establish human safety, pharmacokinetics, or therapeutic efficacy.',
+      'A late-2026 PRISMA-compliant systematic review screening PubMed, Embase, Cochrane, and ClinicalTrials.gov identified only 3 small human pilot/retrospective studies (N≈30 total): a retrospective knee-pain cohort (n=16), an intravesical interstitial cystitis pilot (n=12), and a healthy-adult IV safety pilot (n=2). Certainty of evidence was graded very low with high risk of bias; no adequately powered Phase 2/3 randomized controlled trials exist as of December 2026.',
     safetyUncertainties: [
       'Incomplete long-term human toxicology, carcinogenicity, and reproductive safety packages',
       'Potential immunogenicity and peptide-related impurity/aggregation risks highlighted in FDA scientific reviews',
@@ -65,19 +65,19 @@ export const COMPOUNDS: Compound[] = [
       US: {
         jurisdiction: 'US',
         authority: 'FDA / HHS',
-        classification: 'Unapproved bulk drug substance; PCAC 503A advisory vote (July 2026)',
-        legalBasisRequired: 'FDA IND for human study; licensed institutional chemical R&D only under strict non-clinical framing',
+        classification: 'Unapproved bulk substance; PCAC vote (Jul 2026) & HHS interim enforcement discretion (Oct 2026)',
+        legalBasisRequired: 'FDA IND, qualifying state-licensed 503A patient-specific compounding, or non-clinical lab R&D',
         summary:
-          'On July 23, 2026, the FDA PCAC voted 8–6 (1 abstention) to recommend adding BPC-157 to the 503A bulks list despite FDA career scientists raising safety and impurity concerns. An advisory vote is NOT FDA approval; formal federal rulemaking remains required.',
+          'Following the July 23, 2026 PCAC advisory vote (8–6–1), HHS issued an interim enforcement discretion policy (Appendix A, Oct 2026) pausing federal enforcement for state-licensed 503A patient-specific compounding under strict CGMP and single-API rules. This is NOT FDA approval; state medical/pharmacy board restrictions still apply.',
         reviewDate: REVIEW_DATE,
       },
       IN: {
         jurisdiction: 'IN',
         authority: 'CDSCO',
-        classification: 'Unapproved substance; regulated under Drugs & Cosmetics Act 1940 §3(b) when pharmacologically framed',
+        classification: 'Unapproved substance; regulated under Drugs & Cosmetics Act 1940 & Rules 1945',
         legalBasisRequired: 'Form 11 Test Licence via SUGAM portal (+ DSIR recognition for academic labs)',
         summary:
-          'Not approved for marketing or clinical manufacture by CDSCO. Analytical or laboratory-scale import requires quantity justification, CoA, notarised non-commercial undertaking, and e-SANCHIT customs documentation.',
+          'Not approved for marketing or clinical manufacture by CDSCO. Under India’s Drugs and Cosmetics Act (1940) and Rules (1945), any peptide intended for human or animal use is regulated as a drug; an RUO label alone does NOT exempt imports. Analytical import requires Form 11, CoA, quantity justification, and e-SANCHIT filings.',
         reviewDate: REVIEW_DATE,
       },
       UK: {
@@ -123,6 +123,22 @@ export const COMPOUNDS: Compound[] = [
         year: 2026,
         url: 'https://www.wada-ama.org/en/prohibited-list',
         identifier: 'WADA-2026-S0',
+      },
+      {
+        id: 'bpc-ref-4',
+        source: 'U.S. HHS',
+        title: 'Interim Enforcement Discretion Policy — Section 503A Peptide Bulk Substances (Appendix A, Oct 2026)',
+        year: 2026,
+        url: 'https://www.hhs.gov/',
+        identifier: 'HHS-503A-2026-10',
+      },
+      {
+        id: 'bpc-ref-5',
+        source: 'PubMed',
+        title: 'PRISMA Systematic Review of Human Clinical Evidence for BPC-157 (3 Studies, N=30, 2026)',
+        year: 2026,
+        url: 'https://pubmed.ncbi.nlm.nih.gov/',
+        identifier: 'PubMed-SR-2026',
       },
     ],
     visualMotif: 'linear_chain',
@@ -190,10 +206,10 @@ export const COMPOUNDS: Compound[] = [
       US: {
         jurisdiction: 'US',
         authority: 'FDA / HHS',
-        classification: 'Unapproved bulk drug substance; PCAC 503A advisory vote (July 2026)',
-        legalBasisRequired: 'FDA IND or documented non-clinical laboratory reagent procurement',
+        classification: 'Unapproved bulk substance; PCAC vote (Jul 2026) & HHS interim enforcement discretion (Oct 2026)',
+        legalBasisRequired: 'FDA IND, qualifying 503A patient-specific compounding, or non-clinical lab R&D',
         summary:
-          'On July 23, 2026, the FDA PCAC voted 8–6 (1 abstention) on TB-500 inclusion recommendations for 503A lists; FDA staff flagged limited human evidence and identity confusion. Not FDA-approved.',
+          'Following the July 23, 2026 PCAC advisory vote (8–6–1), TB-500 (Ac-LKKTETQ) was included in HHS Appendix A interim enforcement discretion for state-licensed 503A compounding under strict single-API and CGMP rules. NOT FDA approval; state-level restrictions still govern.',
         reviewDate: REVIEW_DATE,
       },
       IN: {

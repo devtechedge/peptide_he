@@ -232,32 +232,23 @@ export function CompareClient({
                     </td>
                   ))}
                 </tr>
-                <tr>
-                  <td className="p-4 font-medium text-slate-600">EU Eligibility State</td>
-                  {selected.map((c) => {
-                    const row = eligibilityMatrix.find(
-                      (e) => e.compoundSlug === c.slug && e.jurisdiction === 'EU'
-                    );
-                    return (
-                      <td key={c.slug} className="p-4 border-l border-[#e1e6ed]">
-                        {row ? <EligibilityText state={row.state} /> : 'Unlisted'}
-                      </td>
-                    );
-                  })}
-                </tr>
-                <tr>
-                  <td className="p-4 font-medium text-slate-600">IN (CDSCO) State</td>
-                  {selected.map((c) => {
-                    const row = eligibilityMatrix.find(
-                      (e) => e.compoundSlug === c.slug && e.jurisdiction === 'IN'
-                    );
-                    return (
-                      <td key={c.slug} className="p-4 border-l border-[#e1e6ed]">
-                        {row ? <EligibilityText state={row.state} /> : 'Unlisted'}
-                      </td>
-                    );
-                  })}
-                </tr>
+                {(['US', 'IN', 'UK', 'EU'] as const).map((jur) => (
+                  <tr key={jur}>
+                    <td className="p-4 font-medium text-slate-600">
+                      {jur === 'IN' ? 'IN (CDSCO) State' : `${jur} Eligibility State`}
+                    </td>
+                    {selected.map((c) => {
+                      const row = eligibilityMatrix.find(
+                        (e) => e.compoundSlug === c.slug && e.jurisdiction === jur
+                      );
+                      return (
+                        <td key={c.slug} className="p-4 border-l border-[#e1e6ed]">
+                          {row ? <EligibilityText state={row.state} /> : 'Data not available'}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
                 <tr>
                   <td className="p-4 font-medium text-slate-600 align-top">
                     Exposed Evidence Gaps

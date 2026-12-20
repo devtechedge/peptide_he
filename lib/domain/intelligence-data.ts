@@ -2,6 +2,47 @@ import type { IntelligenceEntry } from './types';
 
 export const INTELLIGENCE_ENTRIES: IntelligenceEntry[] = [
   {
+    id: 'intel-00',
+    slug: 'hhs-october-2026-interim-enforcement-discretion-peptides',
+    title: 'HHS Issues Interim Section 503A Enforcement Discretion for Six Peptides',
+    category: 'Regulatory',
+    authority: 'U.S. HHS / FDA',
+    publishedDate: '2026-10-28',
+    jurisdictions: ['US'],
+    relatedCompounds: ['bpc-157', 'tb-500', 'kpv', 'mots-c', 'epitalon', 'semax'],
+    evidenceGrade: 'Primary Regulatory Record',
+    summary:
+      'Following the July 2026 FDA PCAC votes, HHS issued an interim enforcement discretion policy (Appendix A) covering six bulk peptide substances: BPC-157, TB-500 (Ac-LKKTETQ), KPV, MOTS-c, Semax, and Epitalon. The policy states HHS does not intend to take enforcement action against state-licensed 503A compounding pharmacies, federal facilities, or licensed physicians meeting strict patient-specific prescription, single-API, CGMP, route-appropriateness, and 510(k)-syringe conditions while formal FDA rulemaking proceeds.',
+    keyTakeaways: [
+      'Enforcement discretion is NOT FDA approval or clearance of safety or efficacy.',
+      'Requires patient-specific prescriptions (no bulk office stock) and a single active ingredient per formulation.',
+      'State medical and pharmacy boards maintain independent authority; several states still prohibit prescribing unapproved peptides.',
+      'A "Research Use Only" label alone remains insufficient to bypass federal or state drugs legislation.',
+    ],
+    sourceUrl: 'https://www.hhs.gov/',
+    isSyntheticDemo: false,
+  },
+  {
+    id: 'intel-00b',
+    slug: 'bpc-157-prisma-systematic-review-2026',
+    title: 'Late-2026 PRISMA Systematic Review Identifies Only Three Small BPC-157 Human Studies (N=30)',
+    category: 'Publication',
+    authority: 'PubMed / Peer-Reviewed Synthesis',
+    publishedDate: '2026-10-12',
+    jurisdictions: ['US', 'EU', 'UK', 'IN'],
+    relatedCompounds: ['bpc-157'],
+    evidenceGrade: 'Peer-Reviewed / Conference',
+    summary:
+      'A PRISMA-compliant systematic review screening PubMed, Embase, Cochrane, and ClinicalTrials.gov identified only three small human pilot or retrospective reports for BPC-157 totalling N = 30 participants: a retrospective knee-pain cohort (n=16), an intravesical interstitial cystitis pilot (n=12), and a healthy-adult IV safety pilot (n=2). Authors graded human certainty of evidence as very low due to high risk of bias and lack of blinded RCT controls.',
+    keyTakeaways: [
+      'Preclinical rodent volume does not translate into validated human clinical efficacy.',
+      'Early-stage randomized pilot protocols (e.g., acute hamstring strain) have begun entering ClinicalTrials.gov.',
+      'Independent Phase 2/3 randomized placebo-controlled efficacy data remain absent.',
+    ],
+    sourceUrl: 'https://pubmed.ncbi.nlm.nih.gov/',
+    isSyntheticDemo: false,
+  },
+  {
     id: 'intel-01',
     slug: 'fda-pcac-july-2026-peptide-votes',
     title: 'FDA PCAC Votes 6–1 to Recommend Bulk List Review Across Seven Peptides',

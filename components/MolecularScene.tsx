@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { Compound } from '@/lib/domain/types';
@@ -462,11 +463,13 @@ export function MolecularScene({
         aria-label={label}
         data-testid="molecular-scene-fallback"
       >
-        <img
+        <Image
           src="/images/peptide-helix-macro.jpg"
           alt={label}
+          fill
+          sizes="(max-width: 1024px) 100vw, 50vw"
           referrerPolicy="no-referrer"
-          className="h-full w-full object-cover opacity-85"
+          className="object-cover opacity-85"
         />
       </div>
     );

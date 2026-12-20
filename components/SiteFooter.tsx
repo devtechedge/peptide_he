@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Hexagon } from 'lucide-react';
 
 export function SiteFooter() {
   return (
@@ -6,14 +7,15 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1360px] px-6 md:px-10 py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-[#1b2434]">
           <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="font-display text-3xl text-white tracking-tight">
-              Kallisto Molecular
+            <Link href="/" className="inline-flex items-center gap-2.5 font-display text-3xl text-white tracking-tight">
+              <Hexagon aria-hidden="true" className="h-5 w-5 stroke-[1.5] text-[#22d3ee]" />
+              <span>Kallisto Molecular</span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed max-w-md">
               Independent institutional peptide research, scientific dossier curation, analytical provenance, and jurisdiction-gated compliance architecture.
             </p>
             <p className="text-xs text-slate-400 leading-relaxed max-w-md">
-              This platform does not make therapeutic claims, supply consumers, or provide human or veterinary dosing, reconstitution, or administration instructions. All supplier records, batch lots, and chromatograms marked Synthetic Demo are illustrative non-genuine records.
+              Research institutions only. A &ldquo;Research Use Only&rdquo; label is not a legal exemption under US FDA, India CDSCO Drugs &amp; Cosmetics Act (1940), UK MHRA, or EU legislation. Unapproved peptides are prohibited in sport under WADA rules. No therapeutic claims, consumer supply, or dosing instructions are provided. Records marked Synthetic Demo are non-genuine.
             </p>
           </div>
 

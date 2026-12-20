@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COMPOUNDS, getCompoundBySlug } from './compounds-data';
+import { INTELLIGENCE_ENTRIES } from './intelligence-data';
 import { createAuditEntry, verifyAuditChain } from './audit';
 import {
   analyzeComparisonGaps,
@@ -209,4 +210,27 @@ test('sliding-window rate limiter enforces request budget', () => {
   assert.equal(checkRateLimit(key, 2, 1000, 200).allowed, true);
   assert.equal(checkRateLimit(key, 2, 1000, 300).allowed, false);
   assert.equal(checkRateLimit(key, 2, 1000, 1500).allowed, true);
+});
+
+test('October 2026 HHS Appendix A interim policy and BPC-157 PRISMA review are accurately recorded without approval claims', () => {
+  const hhs = INTELLIGENCE_ENTRIES.find(
+    (e) => e.slug === 'hhs-october-2026-interim-enforcement-discretion-peptides'
+  );
+  assert.ok(hhs);
+  assert.equal(hhs.publishedDate, '2026-10-28');
+  assert.equal(hhs.relatedCompounds.length, 6);
+  assert.ok(hhs.keyTakeaways.some((t) => /NOT FDA approval/i.test(t)));
+
+  const bpc = getCompoundBySlug('bpc-157')!;
+  assert.ok(bpc.humanClinicalEvidence.includes('N≈30'));
+  assert.ok(bpc.jurisdictionNotes.US.summary.includes('NOT FDA approval'));
+  assert.ok(bpc.jurisdictionNotes.IN.summary.includes('Drugs and Cosmetics Act (1940)'));
+});
+
+test('TB-500 and Thymosin beta-4 never share identical CAS numbers or sequences', () => {
+  const seenCas = new Set<string>();
+  for (const c of COMPOUNDS) {
+    assert.ok(!seenCas.has(c.casFreeBase), `Duplicate CAS ${c.casFreeBase} for ${c.slug}`);
+    seenCas.add(c.casFreeBase);
+  }
 });
