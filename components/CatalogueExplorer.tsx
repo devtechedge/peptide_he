@@ -16,7 +16,7 @@ import type {
 
 type SortKey = 'code' | 'name' | 'mw' | 'residues';
 
-export function CatalogueClient({
+export function CatalogueExplorer({
   compounds,
   eligibilityMatrix,
   globalEmergencyHold,
