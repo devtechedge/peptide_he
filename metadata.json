@@ -1,6 +1,0 @@
-{
-  "name": "Kallisto Molecular",
-  "description": "Institution-facing peptide research catalogue, scientific dossiers, analytical provenance, and jurisdiction-gated compliance platform.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
