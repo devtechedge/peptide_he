@@ -20,8 +20,7 @@ test('catalogue lists indexed compounds with the master register heading', async
 
 test('compound monograph opens with its identity header', async ({ page }) => {
   await page.goto('/compounds/bpc-157');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByText('BPC-157').first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('BPC-157');
 });
 
 test('institutional access page presents the verification flow', async ({ page }) => {
