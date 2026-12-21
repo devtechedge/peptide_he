@@ -4,8 +4,9 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Check, Link2, X } from 'lucide-react';
 import { analyzeComparisonGaps } from '@/lib/domain/compliance';
+import { formatMass, formatMolecularFormula } from '@/lib/domain/chemistry';
 import { EligibilityText, RegulatoryClassLabel } from './ComplianceChip';
-import { EditorialReveal, HairlineRule } from './MotionPrimitives';
+import { EditorialReveal, HairlineRule, ScaleBar } from './MotionPrimitives';
 import type { Compound, JurisdictionEligibility } from '@/lib/domain/types';
 
 export function CompareClient({
@@ -33,6 +34,15 @@ export function CompareClient({
     [selectedSlugs, compounds]
   );
 
+  const maxMw = useMemo(
+    () => Math.max(1, ...selected.map((c) => c.molecularWeight)),
+    [selected]
+  );
+  const maxResidues = useMemo(
+    () => Math.max(1, ...selected.map((c) => c.residueCount)),
+    [selected]
+  );
+
   const gapReport = useMemo(() => analyzeComparisonGaps(selected), [selected]);
 
   const toggleCompound = (slug: string) => {
@@ -56,7 +66,6 @@ export function CompareClient({
 
   return (
     <div className="bg-paper min-h-screen text-primary">
-      {/* Mineral Workbench Header */}
       <section
         data-header-surface="mineral"
         className="bg-mineral border-b border-hairline-strong pt-12 pb-12 lg:pt-16 lg:pb-14"
@@ -152,7 +161,86 @@ export function CompareClient({
           </div>
         )}
 
-        {/* Comparison Matrix with sticky left column */}
+        {/* Proportional Mass & Residue-Length Visual Scale */}
+        {selected.length > 0 && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 border border-hairline-strong bg-surface rounded-[2px] p-6 sm:p-7">
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
+                  Proportional Free-Base Mass
+                </p>
+                <p className="text-[12px] text-secondary">
+                  Scaled relative to heaviest selected molecule ({formatMass(maxMw)})
+                </p>
+              </div>
+              <div className="space-y-3.5">
+                {selected.map((c, idx) => (
+                  <div key={c.slug} className="space-y-1">
+                    <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                      <span className="font-medium text-ink">{c.name}</span>
+                      <span className="font-mono text-[12px] text-secondary tabular-nums">
+                        {formatMass(c.molecularWeight)}
+                      </span>
+                    </div>
+                    <ScaleBar
+                      fraction={c.molecularWeight / maxMw}
+                      colorClass={
+                        idx === 0
+                          ? 'bg-petrol'
+                          : idx === 1
+                          ? 'bg-metal-deep'
+                          : idx === 2
+                          ? 'bg-sage-deep'
+                          : 'bg-ink'
+                      }
+                      delay={idx * 0.04}
+                      label={`${c.name} molecular weight ${formatMass(c.molecularWeight)}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-4 lg:border-l lg:border-hairline lg:pl-8">
+              <div className="space-y-1">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-petrol">
+                  Proportional Sequence Length
+                </p>
+                <p className="text-[12px] text-secondary">
+                  Scaled relative to longest selected chain ({maxResidues} aa)
+                </p>
+              </div>
+              <div className="space-y-3.5">
+                {selected.map((c, idx) => (
+                  <div key={c.slug} className="space-y-1">
+                    <div className="flex items-baseline justify-between gap-2 text-[13px]">
+                      <span className="font-medium text-ink">{c.name}</span>
+                      <span className="font-mono text-[12px] text-secondary tabular-nums">
+                        {c.residueCount} residues
+                      </span>
+                    </div>
+                    <ScaleBar
+                      fraction={c.residueCount / maxResidues}
+                      colorClass={
+                        idx === 0
+                          ? 'bg-petrol/75'
+                          : idx === 1
+                          ? 'bg-metal'
+                          : idx === 2
+                          ? 'bg-sage-deep/75'
+                          : 'bg-ink/75'
+                      }
+                      delay={idx * 0.04}
+                      label={`${c.name} length ${c.residueCount} residues`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Comparison Matrix */}
         {selected.length === 0 ? (
           <div className="py-16 text-center text-[14px] text-secondary">
             Select at least one compound above to compare specifications.
@@ -215,6 +303,16 @@ export function CompareClient({
                 </tr>
                 <tr>
                   <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
+                    Molecular Formula
+                  </td>
+                  {selected.map((c) => (
+                    <td key={c.slug} className="p-4 border-l border-hairline font-mono text-ink">
+                      {formatMolecularFormula(c.molecularFormula)}
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="sticky left-0 z-10 bg-surface p-4 font-medium text-secondary border-r border-hairline-strong">
                     CAS (Free Base)
                   </td>
                   {selected.map((c) => (
@@ -243,7 +341,7 @@ export function CompareClient({
                   </td>
                   {selected.map((c) => (
                     <td key={c.slug} className="p-4 border-l border-hairline font-mono text-ink tabular-nums">
-                      {c.molecularWeight.toFixed(2)} g/mol
+                      {formatMass(c.molecularWeight)}
                     </td>
                   ))}
                 </tr>

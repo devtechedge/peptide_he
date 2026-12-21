@@ -1,16 +1,11 @@
 @import "tailwindcss";
 
-:root {
-  --font-fraunces: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-manrope: 'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-ibm-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
 @theme inline {
   /* Typography */
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-manrope);
-  --font-mono: var(--font-ibm-mono);
+  --font-serif: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Molecular Atlas Surface & Mineral Palette */
   --color-paper: #f6f5f0;
@@ -27,29 +22,29 @@
 
   --color-sage: #a9b9a8;
   --color-sage-soft: #dde5dc;
-  --color-sage-deep: #3e5a46;
+  --color-sage-deep: #2f4938;
 
   --color-metal: #b69a76;
   --color-metal-soft: #d5c1a5;
   --color-metal-deep: #7b603d;
 
-  /* Text Tokens */
+  /* Text Tokens (WCAG 2.2 AA tuned) */
   --color-primary: #111c25;
-  --color-secondary: #4a555e;
-  --color-muted: #657078;
+  --color-secondary: #3f4b54;
+  --color-muted: #58636b;
   --color-on-ink: #f6f5f0;
   --color-on-ink-muted: #b4c0c7;
 
   /* Border / Hairline Tokens */
   --color-hairline: #dcd8ce;
-  --color-hairline-strong: #c6c0b3;
+  --color-hairline-strong: #c4beb0;
 
   /* Semantic Compliance Status Tokens (WCAG AA on paper/surface) */
   --color-verified: #1c5a41;
   --color-verified-bg: #e7f0eb;
   --color-pending: #244f72;
   --color-pending-bg: #e6eef4;
-  --color-review: #7b4e10;
+  --color-review: #784b0d;
   --color-review-bg: #f5ede0;
   --color-blocked: #842531;
   --color-blocked-bg: #f6e8ea;
@@ -62,7 +57,7 @@ html {
 }
 
 body {
-  font-family: var(--font-manrope);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -71,13 +66,13 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-fraunces);
+  font-family: var(--font-fraunces), Georgia, serif;
   font-optical-sizing: auto;
   letter-spacing: -0.02em;
 }
 
 .font-mono-data {
-  font-family: var(--font-ibm-mono);
+  font-family: var(--font-ibm-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
 }
 

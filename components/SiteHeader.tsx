@@ -134,16 +134,25 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        {/* Zone 1: Brand Wordmark */}
+        {/* Zone 1: Brand Wordmark + Geometric Monogram */}
         <Link
           href="/"
-          className={`flex items-center gap-2.5 whitespace-nowrap shrink-0 transition-colors ${theme.brand}`}
+          className={`group flex items-center gap-3 whitespace-nowrap shrink-0 transition-colors ${theme.brand}`}
         >
-          <span className="font-serif text-[20px] leading-none tracking-[-0.015em] font-medium">
-            Kallisto
+          <span
+            aria-hidden="true"
+            className="relative flex h-6 w-6 items-center justify-center rounded-full border border-current/35"
+          >
+            <span className="h-2.5 w-2.5 rotate-45 border border-current/80 transition-transform duration-300 group-hover:rotate-90" />
+            <span className="absolute h-1 w-1 rounded-full bg-metal" />
           </span>
-          <span className="text-[11px] font-medium uppercase tracking-[0.2em] opacity-70">
-            Molecular
+          <span className="flex items-baseline gap-2">
+            <span className="font-serif text-[20px] leading-none tracking-[-0.02em] font-medium">
+              Kallisto
+            </span>
+            <span className="text-[11px] font-medium uppercase tracking-[0.2em] opacity-70">
+              Molecular
+            </span>
           </span>
         </Link>
 

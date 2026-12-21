@@ -25,13 +25,22 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5 space-y-5">
-            <div className="flex items-baseline gap-2.5">
-              <span className="font-serif text-[26px] leading-none tracking-[-0.02em] text-on-ink">
-                Kallisto
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="relative flex h-7 w-7 items-center justify-center rounded-full border border-on-ink/30"
+              >
+                <span className="h-3 w-3 rotate-45 border border-metal-soft/85" />
+                <span className="absolute h-1 w-1 rounded-full bg-metal" />
               </span>
-              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-metal-soft">
-                Molecular
-              </span>
+              <div className="flex items-baseline gap-2.5">
+                <span className="font-serif text-[26px] leading-none tracking-[-0.02em] text-on-ink">
+                  Kallisto
+                </span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-metal-soft">
+                  Molecular
+                </span>
+              </div>
             </div>
             <p className="max-w-md text-[14px] leading-relaxed text-on-ink-muted">
               An institutional peptide research atlas providing primary-source molecular
