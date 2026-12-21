@@ -34,6 +34,7 @@ export function EditorialReveal({
 
   return (
     <Component
+      data-reveal=""
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
@@ -67,6 +68,7 @@ export function CurtainReveal({
 
   return (
     <motion.div
+      data-reveal=""
       initial={{ opacity: 0, scale: 1.035 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}

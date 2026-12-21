@@ -105,6 +105,12 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  /* Motion's reduced-motion branch is not reliable on first paint; guarantee
+     that viewport-revealed content is never left hidden. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Overlay hover-reveal scrollbars: invisible until the pointer is over that pane.
